@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ngeland Tour & Travel - Jelajahi Keindahan Nusantara & Dunia</title>
+    <title>Ngelandtour &amp; Jogja - Jelajahi Keindahan Nusantara &amp; Dunia</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts: Plus Jakarta Sans & Pacifico (untuk sentuhan script merek) -->
+    <!-- Google Fonts: Plus Jakarta Sans & Pacifico -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -35,81 +35,149 @@
             }
         }
     </script>
+
+    <style>
+        /* Animasi teks promo berjalan (marquee) halus dan berhenti saat di-hover */
+        @keyframes promoMarqueeScroll {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .promo-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: promoMarqueeScroll 26s linear infinite;
+        }
+
+        .promo-marquee-wrapper:hover .promo-marquee-track {
+            animation-play-state: paused;
+        }
+    </style>
 </head>
-<body class="bg-slate-50 text-gray-900 font-sans antialiased selection:bg-brand-orange selection:text-white">
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
+<body class="bg-[#F8FAFC] text-[#111827] font-sans antialiased selection:bg-[#FF8C00] selection:text-white">
+
+    <!-- ==================== 1. TOP PROMO BAR BERJALAN ==================== -->
+    <div id="top-promo-bar" class="promo-marquee-wrapper fixed top-0 left-0 right-0 z-50 bg-[#111827] text-white text-xs sm:text-sm py-2 overflow-hidden border-b border-gray-800">
+        <div class="promo-marquee-track items-center">
+            <!-- Kelompok Konten Promo 1 -->
+            <div class="flex items-center gap-4 px-6 shrink-0">
+                <span class="bg-[#FF8C00] text-white font-extrabold px-2.5 py-0.5 rounded-full text-[11px] tracking-wide">
+                    PROMO SPESIAL
+                </span>
+                <span>
+                    Diskon hingga <strong>15%</strong> untuk pemesanan rombongan &amp; keluarga! Pakai kode
+                    <button type="button" onclick="copyPromoCode('NGELANDHEMAT')" class="text-[#FF8C00] font-extrabold underline hover:text-amber-300 cursor-pointer" title="Klik untuk menyalin dan menerapkan kode promo">
+                        NGELANDHEMAT
+                    </button>
+                </span>
+                <a href="#paket-wisata" class="font-bold text-[#FF8C00] hover:underline">
+                    Lihat Paket &rarr;
+                </a>
+                <span class="text-gray-500 mx-2">&bull;</span>
+                <span class="bg-white/10 text-[#FF8C00] font-bold px-2.5 py-0.5 rounded-full text-[11px]">
+                    BONUS DOKUMENTASI
+                </span>
+                <span>
+                    Gratis foto &amp; video perjalanan untuk paket <strong>Private Trip</strong> pilihan bulan ini!
+                </span>
+                <span class="text-gray-500 mx-2">&bull;</span>
+            </div>
+
+            <!-- Kelompok Konten Promo 2 (Duplikat untuk perputaran mulus tanpa jeda) -->
+            <div class="flex items-center gap-4 px-6 shrink-0" aria-hidden="true">
+                <span class="bg-[#FF8C00] text-white font-extrabold px-2.5 py-0.5 rounded-full text-[11px] tracking-wide">
+                    PROMO SPESIAL
+                </span>
+                <span>
+                    Diskon hingga <strong>15%</strong> untuk pemesanan rombongan &amp; keluarga! Pakai kode
+                    <button type="button" onclick="copyPromoCode('NGELANDHEMAT')" class="text-[#FF8C00] font-extrabold underline hover:text-amber-300 cursor-pointer" tabindex="-1">
+                        NGELANDHEMAT
+                    </button>
+                </span>
+                <a href="#paket-wisata" class="font-bold text-[#FF8C00] hover:underline" tabindex="-1">
+                    Lihat Paket &rarr;
+                </a>
+                <span class="text-gray-500 mx-2">&bull;</span>
+                <span class="bg-white/10 text-[#FF8C00] font-bold px-2.5 py-0.5 rounded-full text-[11px]">
+                    BONUS DOKUMENTASI
+                </span>
+                <span>
+                    Gratis foto &amp; video perjalanan untuk paket <strong>Private Trip</strong> pilihan bulan ini!
+                </span>
+                <span class="text-gray-500 mx-2">&bull;</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi Salin Kode Promo (Non-alert) -->
+    <div id="promo-toast" class="fixed top-28 right-4 sm:right-8 z-50 hidden bg-[#111827] text-white border border-[#FF8C00]/50 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-[#FF8C00] text-base"></i>
+        <span id="promo-toast-text">Kode promo NGELANDHEMAT disalin &amp; diterapkan ke kalkulator!</span>
+    </div>
+
+    <!-- ==================== 2. NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-9 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
-                    <div class="relative w-12 h-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                        <a href="#home" class="inline-flex items-center shrink-0">
-                        <img src="logo.jpeg" class="h-20 w-auto object-contain" />
-                            <!-- Outer Starburst / Skyline Silhouette -->
-                            <polygon points="60,2 68,14 82,7 85,21 100,19 98,33 113,37 105,50 118,59 106,69 115,82 100,87 104,102 89,101 87,116 74,109 66,120 56,110 43,118 39,103 24,106 26,91 11,88 19,75 6,66 18,56 9,43 24,38 20,23 35,24 37,9 50,16" fill="#111827"/>
-                            <!-- Skyline Towers Top -->
-                            <rect x="44" y="6" width="6" height="16" fill="#111827"/>
-                            <rect x="53" y="2" width="7" height="20" fill="#111827"/>
-                            <rect x="63" y="5" width="8" height="17" fill="#111827"/>
-                            <rect x="74" y="9" width="5" height="13" fill="#111827"/>
-                            <!-- Orange Circle Ring -->
-                            <circle cx="60" cy="62" r="44" fill="#FF8C00"/>
-                            <!-- Dark Inner Circle -->
-                            <circle cx="60" cy="62" r="34" fill="#111827"/>
-                            <!-- Tugu Jogja Silhouette -->
-                            <g fill="#D97706">
-                                <rect x="55" y="60" width="10" height="20" rx="1"/>
-                                <rect x="53" y="78" width="14" height="5"/>
-                                <polygon points="56,60 64,60 62,48 58,48"/>
-                                <polygon points="59,48 61,48 60,40"/>
-                            </g>
-                            <!-- Airplane & Swoosh -->
-                            <path d="M 28 82 Q 62 76 94 82 L 90 87 Q 62 82 28 82 Z" fill="#FF8C00"/>
-                            <path d="M 48 54 C 60 48, 76 47, 88 45 L 93 42 L 90 47 L 95 49 L 87 49 C 74 52, 60 55, 48 54 Z" fill="#FFFFFF"/>
-                        </svg>
+            <div class="flex items-center justify-between h-20 gap-4">
+                <!-- Logo Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none shrink-0">
+                    <img
+                        src="logo.jpeg"
+                        alt="Ngeland Tour & Travel"
+                        onerror="this.classList.add('hidden'); document.getElementById('navbar-logo-fallback').classList.remove('hidden');"
+                        class="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <!-- Fallback SVG Logo jika logo.jpeg belum tersedia di folder preview -->
+                    <div id="navbar-logo-fallback" class="hidden w-12 h-12 rounded-2xl bg-[#111827] border-2 border-[#FF8C00] flex items-center justify-center shadow-sm">
+                        <span class="font-script text-[#FF8C00] text-lg leading-none">NT</span>
                     </div>
                     <div class="flex flex-col">
-                        <span class="font-script text-xl sm:text-2xl text-brand-orange tracking-wide leading-none">
-                            Ngeland <span class="text-brand-black">Tour</span>
+                        <span class="font-script text-xl sm:text-2xl text-[#FF8C00] tracking-wide leading-none">
+                            Ngelandtour <span class="text-[#111827]">Jogja</span>
                         </span>
-                        <span class="text-[10px] sm:text-xs font-extrabold tracking-[0.22em] text-gray-500 uppercase mt-1">
+                        <span class="text-[10px] sm:text-xs font-extrabold tracking-[0.2em] text-gray-500 uppercase mt-1">
                             Tour &amp; Travel
                         </span>
                     </div>
                 </a>
 
-                <!-- Desktop Navigation -->
+                <!-- Navigasi Desktop -->
                 <nav class="hidden lg:flex items-center space-x-7">
-                    <a href="#beranda" class="text-sm font-bold text-brand-orange transition-colors">Beranda</a>
-                    <a href="#paket-wisata" class="text-sm font-semibold text-gray-700 hover:text-brand-orange transition-colors">Paket Wisata</a>
-                    <a href="#layanan" class="text-sm font-semibold text-gray-700 hover:text-brand-orange transition-colors">Layanan</a>
-                    <a href="#kalkulator" class="text-sm font-semibold text-gray-700 hover:text-brand-orange transition-colors">Custom Trip</a>
-                    <a href="#testimoni" class="text-sm font-semibold text-gray-700 hover:text-brand-orange transition-colors">Testimoni</a>
-                    <a href="#kontak" class="text-sm font-semibold text-gray-700 hover:text-brand-orange transition-colors">Kontak</a>
+                    <a href="#beranda" class="text-sm font-bold text-[#FF8C00] transition-colors">Beranda</a>
+                    <a href="#paket-wisata" class="text-sm font-semibold text-gray-700 hover:text-[#FF8C00] transition-colors">Paket Wisata</a>
+                    <a href="#layanan" class="text-sm font-semibold text-gray-700 hover:text-[#FF8C00] transition-colors">Layanan</a>
+                    <a href="#kalkulator" class="text-sm font-semibold text-gray-700 hover:text-[#FF8C00] transition-colors">Custom Trip</a>
+                    <a href="#testimoni" class="text-sm font-semibold text-gray-700 hover:text-[#FF8C00] transition-colors">Testimoni</a>
+                    <a href="#kontak" class="text-sm font-semibold text-gray-700 hover:text-[#FF8C00] transition-colors">Kontak</a>
                 </nav>
 
-                <!-- CTA Button & Mobile Menu Trigger -->
-                <div class="flex items-center gap-3">
-                    <button onclick="openBookingModal('Konsultasi / Hubungi Kami')" class="hidden sm:inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orangeDark text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-md shadow-brand-orange/25 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                <!-- Tombol CTA & Menu Mobile -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <button type="button" onclick="openBookingModal('Konsultasi / Hubungi Kami')" class="hidden sm:inline-flex items-center gap-2 bg-[#FF8C00] hover:bg-[#E07000] text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-md shadow-[#FF8C00]/25 transition-all transform hover:-translate-y-0.5 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-base"></i>
                         <span>Hubungi Kami</span>
                     </button>
-                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden text-brand-black hover:text-brand-orange p-2 rounded-lg focus:outline-none">
+                    <button type="button" id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden text-[#111827] hover:text-[#FF8C00] p-2 rounded-lg focus:outline-none cursor-pointer">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Mobile Dropdown Navigation -->
+        <!-- Menu Dropdown Mobile -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
-            <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-bold text-brand-orange bg-brand-orangeLight">Beranda</a>
-            <a href="#paket-wisata" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand-orange">Paket Wisata</a>
-            <a href="#layanan" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand-orange">Layanan</a>
-            <a href="#kalkulator" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand-orange">Kalkulator Custom Trip</a>
-            <a href="#testimoni" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand-orange">Testimoni</a>
-            <a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand-orange">Kontak</a>
+            <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-bold text-[#FF8C00] bg-[#FFF7ED]">Beranda</a>
+            <a href="#paket-wisata" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-gray-700 hover:bg-gray-50 hover:text-[#FF8C00]">Paket Wisata</a>
+            <a href="#layanan" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-gray-700 hover:bg-gray-50 hover:text-[#FF8C00]">Layanan</a>
+            <a href="#kalkulator" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-gray-700 hover:bg-gray-50 hover:text-[#FF8C00]">Custom Trip</a>
+            <a href="#testimoni" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-gray-700 hover:bg-gray-50 hover:text-[#FF8C00]">Testimoni</a>
+            <a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-gray-700 hover:bg-gray-50 hover:text-[#FF8C00]">Kontak</a>
             <div class="pt-2">
-                <button onclick="openBookingModal('Hubungi Kami via Mobile')" class="w-full flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orangeDark text-white font-bold py-3 rounded-xl shadow-md">
+                <button type="button" onclick="openBookingModal('Hubungi Kami via Mobile')" class="w-full flex items-center justify-center gap-2 bg-[#FF8C00] hover:bg-[#E07000] text-white font-bold py-3 rounded-xl shadow-md cursor-pointer">
                     <i class="fa-brands fa-whatsapp text-lg"></i>
                     <span>Hubungi Kami</span>
                 </button>
@@ -117,22 +185,22 @@
         </div>
     </header>
 
-    <!-- ==================== HERO SECTION (LIGHT THEME) ==================== -->
-    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-gradient-to-b from-brand-orangeLight via-white to-slate-50 overflow-hidden">
-        <!-- Bright Destination Background Photo with Soft White Overlay -->
+    <!-- ==================== 3. HERO SECTION & WIDGET PENCARIAN ==================== -->
+    <section id="beranda" class="relative pt-36 pb-20 lg:pt-44 lg:pb-28 bg-gradient-to-b from-[#FFF7ED] via-white to-[#F8FAFC] overflow-hidden">
+        <!-- Latar Belakang Cerah dengan Overlay Lembut -->
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1920&q=80" 
-                 alt="Pemandangan Cerah Destinasi Wisata" 
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1920&q=80"
+                 alt="Destinasi Wisata Cerah Nusantara"
                  onerror="this.style.display='none'"
                  class="w-full h-full object-cover opacity-15">
-            <div class="absolute inset-0 bg-gradient-to-b from-white/75 via-brand-orangeLight/70 to-slate-50"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-[#FFF7ED]/75 to-[#F8FAFC]"></div>
         </div>
 
-        <!-- Decorative Soft Glow Accents -->
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+        <!-- Aksen Cahaya Oranye Lembut -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-[#FF8C00]/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute top-20 -right-24 w-96 h-96 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
 
-        <!-- Decorative City & Tugu Silhouette Accent SVG at Bottom -->
+        <!-- Siluet Kota & Tugu Jogja di Bagian Bawah Hero -->
         <div class="absolute bottom-0 left-0 right-0 z-0 opacity-10 pointer-events-none">
             <svg viewBox="0 0 1440 160" class="w-full h-24 sm:h-36" fill="#FF8C00" preserveAspectRatio="none">
                 <path d="M0,160 L0,120 L40,120 L40,90 L75,90 L75,130 L120,130 L120,70 L160,70 L160,110 L210,110 L210,50 L250,50 L250,120 L310,120 L310,85 L360,85 L360,135 L420,135 L420,60 L465,60 L465,115 L520,115 L520,95 L580,95 L580,140 L650,140 L650,80 L675,80 L680,45 L685,80 L710,80 L710,140 L790,140 L790,65 L840,65 L840,120 L910,120 L910,75 L965,75 L965,130 L1040,130 L1040,55 L1095,55 L1095,110 L1160,110 L1160,80 L1220,80 L1220,135 L1290,135 L1290,70 L1350,70 L1350,115 L1440,115 L1440,160 Z"/>
@@ -142,42 +210,43 @@
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-4xl mx-auto">
                 <!-- Badge -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-brand-orange/30 text-brand-orangeDark shadow-sm text-xs sm:text-sm font-bold mb-6">
-                    <i class="fa-solid fa-plane-departure text-brand-orange"></i>
-                    <span>Partner Perjalanan Terpercaya Sejak 2018 • Berpusat di Yogyakarta</span>
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#FF8C00]/30 text-[#E07000] shadow-sm text-xs sm:text-sm font-bold mb-6">
+                    <i class="fa-solid fa-plane-departure text-[#FF8C00]"></i>
+                    <span>Partner Perjalanan Terpercaya &bull; Berpusat di Yogyakarta</span>
                 </div>
 
                 <!-- Headline -->
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-brand-black tracking-tight leading-tight mb-6">
-                    Wujudkan Liburan Seru &amp; Berkesan Bersama <span class="font-script font-normal text-brand-orange block sm:inline mt-1 sm:mt-0">Ngeland Tour &amp; Travel</span>
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#111827] tracking-tight leading-tight mb-6">
+                    Wujudkan Liburan Seru &amp; Berkesan Bersama
+                    <span class="font-script font-normal text-[#FF8C00] block sm:inline mt-1 sm:mt-0">Ngeland Tour &amp; Travel</span>
                 </h1>
 
                 <!-- Subheadline -->
                 <p class="text-base sm:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-                    Jelajahi pesona Nusantara hingga mancanegara tanpa ribet. Nikmati layanan profesional, armada prima, itinerary fleksibel, dan harga bersahabat untuk setiap momen perjalanan Anda.
+                    Jelajahi pesona Nusantara hingga mancanegara tanpa ribet. Nikmati layanan profesional, armada prima, itinerary fleksibel, dan harga bersahabat untuk setiap perjalanan Anda.
                 </p>
 
-                <!-- Quick Stats (Light Cards) -->
+                <!-- Statistik Singkat -->
                 <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl mx-auto mb-12 text-center">
-                    <div class="bg-white/90 backdrop-blur-sm border border-orange-100 rounded-2xl p-3.5 shadow-sm">
-                        <div class="text-xl sm:text-2xl font-extrabold text-brand-orange">15.000+</div>
+                    <div class="bg-white/95 backdrop-blur-sm border border-orange-100 rounded-2xl p-3.5 shadow-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-[#FF8C00]">15.000+</div>
                         <div class="text-xs font-semibold text-gray-600">Traveler Puas</div>
                     </div>
-                    <div class="bg-white/90 backdrop-blur-sm border border-orange-100 rounded-2xl p-3.5 shadow-sm">
-                        <div class="text-xl sm:text-2xl font-extrabold text-brand-orange">50+</div>
+                    <div class="bg-white/95 backdrop-blur-sm border border-orange-100 rounded-2xl p-3.5 shadow-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-[#FF8C00]">50+</div>
                         <div class="text-xs font-semibold text-gray-600">Destinasi Pilihan</div>
                     </div>
-                    <div class="bg-white/90 backdrop-blur-sm border border-orange-100 rounded-2xl p-3.5 shadow-sm">
-                        <div class="text-xl sm:text-2xl font-extrabold text-brand-orange">4.9 / 5</div>
+                    <div class="bg-white/95 backdrop-blur-sm border border-orange-100 rounded-2xl p-3.5 shadow-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-[#FF8C00]">4.9 / 5</div>
                         <div class="text-xs font-semibold text-gray-600">Rating Pelanggan</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Interactive Search Widget -->
+            <!-- Widget Pencarian Paket Wisata -->
             <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl shadow-orange-900/5 p-5 sm:p-7 lg:p-8 border border-orange-100">
-                <div class="flex items-center gap-2.5 text-brand-black font-extrabold text-sm sm:text-base mb-5">
-                    <span class="w-8 h-8 rounded-full bg-brand-orangeSoft text-brand-orange flex items-center justify-center">
+                <div class="flex items-center gap-2.5 text-[#111827] font-extrabold text-sm sm:text-base mb-5">
+                    <span class="w-8 h-8 rounded-full bg-[#FFEDD5] text-[#FF8C00] flex items-center justify-center">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </span>
                     <span>Cari Paket Wisata Impian Anda</span>
@@ -187,9 +256,9 @@
                     <!-- Destinasi -->
                     <div>
                         <label for="search-destinasi" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-                            <i class="fa-solid fa-location-dot text-brand-orange mr-1"></i> Destinasi
+                            <i class="fa-solid fa-location-dot text-[#FF8C00] mr-1"></i> Destinasi
                         </label>
-                        <select id="search-destinasi" class="w-full bg-slate-50 border border-gray-200 text-gray-800 text-sm font-semibold rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange outline-none">
+                        <select id="search-destinasi" class="w-full bg-[#F8FAFC] border border-gray-200 text-gray-800 text-sm font-semibold rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-[#FF8C00] focus:border-[#FF8C00] outline-none">
                             <option value="all">Semua Destinasi</option>
                             <option value="yogyakarta">Yogyakarta Heritage &amp; Alam</option>
                             <option value="bali">Bali &amp; Nusa Penida</option>
@@ -202,13 +271,12 @@
                     <!-- Kategori Trip -->
                     <div>
                         <label for="search-kategori" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-                            <i class="fa-solid fa-tags text-brand-orange mr-1"></i> Kategori Trip
+                            <i class="fa-solid fa-tags text-[#FF8C00] mr-1"></i> Kategori Trip
                         </label>
-                        <select id="search-kategori" class="w-full bg-slate-50 border border-gray-200 text-gray-800 text-sm font-semibold rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange outline-none">
+                        <select id="search-kategori" class="w-full bg-[#F8FAFC] border border-gray-200 text-gray-800 text-sm font-semibold rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-[#FF8C00] focus:border-[#FF8C00] outline-none">
                             <option value="all">Semua Kategori</option>
                             <option value="open-trip">Open Trip</option>
                             <option value="private-trip">Private Trip</option>
-                            <option value="corporate">Corporate / Study Tour</option>
                             <option value="honeymoon">Honeymoon</option>
                         </select>
                     </div>
@@ -216,27 +284,27 @@
                     <!-- Tanggal Berangkat -->
                     <div>
                         <label for="search-tanggal" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-                            <i class="fa-regular fa-calendar text-brand-orange mr-1"></i> Tgl Berangkat
+                            <i class="fa-regular fa-calendar text-[#FF8C00] mr-1"></i> Tgl Berangkat
                         </label>
-                        <input type="date" id="search-tanggal" class="w-full bg-slate-50 border border-gray-200 text-gray-800 text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange outline-none">
+                        <input type="date" id="search-tanggal" class="w-full bg-[#F8FAFC] border border-gray-200 text-gray-800 text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-[#FF8C00] focus:border-[#FF8C00] outline-none">
                     </div>
 
                     <!-- Jumlah Peserta -->
                     <div>
                         <label for="search-peserta" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-                            <i class="fa-solid fa-users text-brand-orange mr-1"></i> Peserta
+                            <i class="fa-solid fa-users text-[#FF8C00] mr-1"></i> Peserta
                         </label>
-                        <select id="search-peserta" class="w-full bg-slate-50 border border-gray-200 text-gray-800 text-sm font-semibold rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange outline-none">
+                        <select id="search-peserta" class="w-full bg-[#F8FAFC] border border-gray-200 text-gray-800 text-sm font-semibold rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-[#FF8C00] focus:border-[#FF8C00] outline-none">
                             <option value="2">2 Orang (Couple)</option>
                             <option value="4">4 - 6 Orang (Keluarga)</option>
                             <option value="12">12 - 18 Orang (Hiace)</option>
-                            <option value="30">30+ Orang (Bus / Corporate)</option>
+                            <option value="30">30+ Orang (Rombongan)</option>
                         </select>
                     </div>
 
-                    <!-- Submit Button -->
+                    <!-- Tombol Cari -->
                     <div class="flex items-end">
-                        <button type="submit" class="w-full bg-brand-orange hover:bg-brand-orangeDark text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md shadow-brand-orange/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <button type="submit" class="w-full bg-[#FF8C00] hover:bg-[#E07000] text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md shadow-[#FF8C00]/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-search"></i>
                             <span>Cari Paket</span>
                         </button>
@@ -246,175 +314,141 @@
         </div>
     </section>
 
-    <!-- ==================== KATALOG PAKET WISATA (LIGHT THEME) ==================== -->
-    <section id="paket-wisata" class="py-16 sm:py-24 bg-slate-50 border-t border-gray-100">
+    <!-- ==================== 4. KATALOG PAKET WISATA UNGGULAN ==================== -->
+    <section id="paket-wisata" class="py-16 sm:py-24 bg-[#F8FAFC] border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
                 <div>
-                    <span class="inline-block px-3 py-1 rounded-full bg-brand-orangeSoft text-brand-orangeDark font-bold text-xs uppercase tracking-wider">Pilihan Favorit Traveler</span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-black mt-2">Katalog Paket Wisata Unggulan</h2>
-                    <p class="text-gray-600 mt-2 text-sm sm:text-base">Pilih paket liburan siap berangkat atau sesuaikan jadwal dengan kebutuhan rombongan Anda.</p>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#FFEDD5] text-[#E07000] font-bold text-xs uppercase tracking-wider">Pilihan Favorit Traveler</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-[#111827] mt-2">Katalog Paket Wisata Unggulan</h2>
+                    <p class="text-gray-600 mt-2 text-sm sm:text-base">Pilih paket liburan siap berangkat atau sesuaikan jadwal dengan kebutuhan perjalanan Anda.</p>
                 </div>
 
-                <!-- Filter Kategori Pills -->
+                <!-- Tombol Filter Kategori -->
                 <div id="category-filters" class="flex flex-wrap gap-2">
-                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-brand-orange text-white shadow-sm transition-all cursor-pointer">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FF8C00] text-white shadow-sm transition-all cursor-pointer">
                         Semua Paket
                     </button>
-                    <button data-filter="open-trip" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-gray-700 hover:bg-brand-orangeLight hover:text-brand-orange border border-gray-200 transition-all cursor-pointer">
+                    <button type="button" data-filter="open-trip" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-gray-700 hover:bg-[#FFF7ED] hover:text-[#FF8C00] border border-gray-200 transition-all cursor-pointer">
                         Open Trip
                     </button>
-                    <button data-filter="private-trip" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-gray-700 hover:bg-brand-orangeLight hover:text-brand-orange border border-gray-200 transition-all cursor-pointer">
+                    <button type="button" data-filter="private-trip" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-gray-700 hover:bg-[#FFF7ED] hover:text-[#FF8C00] border border-gray-200 transition-all cursor-pointer">
                         Private Trip
                     </button>
-                    <button data-filter="corporate" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-gray-700 hover:bg-brand-orangeLight hover:text-brand-orange border border-gray-200 transition-all cursor-pointer">
-                        Corporate / Study Tour
-                    </button>
-                    <button data-filter="honeymoon" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-gray-700 hover:bg-brand-orangeLight hover:text-brand-orange border border-gray-200 transition-all cursor-pointer">
+                    <button type="button" data-filter="honeymoon" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-gray-700 hover:bg-[#FFF7ED] hover:text-[#FF8C00] border border-gray-200 transition-all cursor-pointer">
                         Honeymoon
                     </button>
                 </div>
             </div>
 
-            <!-- Active Search Filter Banner (Hidden by default) -->
-            <div id="search-status-banner" class="hidden mb-8 bg-brand-orangeLight border border-brand-orange/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center gap-3 text-sm font-semibold text-brand-black">
-                    <i class="fa-solid fa-filter text-brand-orange"></i>
+            <!-- Banner Status Filter Aktif -->
+            <div id="search-status-banner" class="hidden mb-8 bg-[#FFF7ED] border border-[#FF8C00]/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-sm font-semibold text-[#111827]">
+                    <i class="fa-solid fa-filter text-[#FF8C00]"></i>
                     <span id="search-status-text">Menampilkan hasil pencarian paket...</span>
                 </div>
-                <button onclick="resetFilters()" class="text-xs font-bold bg-brand-black text-white px-4 py-2 rounded-full hover:bg-gray-800 transition-colors cursor-pointer">
+                <button type="button" onclick="resetFilters()" class="text-xs font-bold bg-[#111827] text-white px-4 py-2 rounded-full hover:bg-gray-800 transition-colors cursor-pointer">
                     Reset Filter
                 </button>
             </div>
 
-            <!-- Grid Kartu Paket Wisata (Dirender dinamis lewat JS) -->
-            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Cards injected via JavaScript -->
-            </div>
+            <!-- Grid Kartu Paket -->
+            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
 
-            <!-- Empty State jika pencarian tidak cocok -->
+            <!-- Tampilan Jika Paket Kosong -->
             <div id="empty-packages" class="hidden text-center py-16 bg-white rounded-3xl border border-gray-200 shadow-sm">
-                <div class="w-16 h-16 bg-brand-orangeSoft text-brand-orange rounded-full flex items-center justify-center mx-auto text-2xl mb-4">
+                <div class="w-16 h-16 bg-[#FFEDD5] text-[#FF8C00] rounded-full flex items-center justify-center mx-auto text-2xl mb-4">
                     <i class="fa-solid fa-compass"></i>
                 </div>
-                <h3 class="text-xl font-bold text-brand-black">Paket Tidak Ditemukan</h3>
-                <p class="text-gray-500 text-sm mt-1 mb-5">Coba ubah filter destinasi atau kategori, atau buat paket custom sesuai keinginan Anda.</p>
-                <button onclick="resetFilters()" class="bg-brand-orange text-white font-bold text-sm px-6 py-2.5 rounded-full hover:bg-brand-orangeDark transition-colors cursor-pointer">
+                <h3 class="text-xl font-bold text-[#111827]">Paket Tidak Ditemukan</h3>
+                <p class="text-gray-500 text-sm mt-1 mb-5">Coba ubah filter destinasi atau kategori, atau susun paket custom sesuai keinginan Anda.</p>
+                <button type="button" onclick="resetFilters()" class="bg-[#FF8C00] text-white font-bold text-sm px-6 py-2.5 rounded-full hover:bg-[#E07000] transition-colors cursor-pointer">
                     Tampilkan Semua Paket
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- ==================== KEUNGGULAN & LAYANAN (LIGHT THEME) ==================== -->
-    <section id="layanan" class="py-16 sm:py-24 bg-white border-t border-gray-100 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <!-- ==================== 5. KEUNGGULAN & LAYANAN ==================== -->
+    <section id="layanan" class="py-16 sm:py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="inline-block px-3 py-1 rounded-full bg-brand-orangeSoft text-brand-orangeDark font-bold text-xs uppercase tracking-wider">Keunggulan &amp; Layanan</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-black mt-2">Mengapa Liburan Bersama Ngeland Tour?</h2>
+                <span class="inline-block px-3 py-1 rounded-full bg-[#FFEDD5] text-[#E07000] font-bold text-xs uppercase tracking-wider">Keunggulan &amp; Layanan</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-[#111827] mt-2">Mengapa Liburan Bersama Ngeland Tour?</h2>
                 <p class="text-gray-600 mt-3 text-sm sm:text-base">Standar pelayanan terbaik demi kenyamanan, keamanan, dan kepuasan perjalanan wisata Anda.</p>
             </div>
 
-            <!-- 4 Poin Keunggulan Utama -->
+            <!-- 4 Keunggulan Utama -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-14">
-                <!-- Poin 1 -->
-                <div class="bg-white rounded-3xl p-7 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-orangeSoft text-brand-orange group-hover:bg-brand-orange group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                <div class="bg-white rounded-3xl p-7 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-[#FF8C00]/40 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-[#FFEDD5] text-[#FF8C00] group-hover:bg-[#FF8C00] group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
                         <i class="fa-solid fa-user-tie"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-brand-black mb-2">Tour Leader Berpengalaman</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">Didampingi pemandu wisata ramah, berlisensi resmi, serta siap membantu dokumentasi foto &amp; video selama trip.</p>
+                    <h3 class="text-lg font-extrabold text-[#111827] mb-2">Tour Leader Berpengalaman</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Didampingi pemandu wisata ramah, berlisensi resmi, serta siap membantu dokumentasi foto &amp; video selama perjalanan.</p>
                 </div>
 
-                <!-- Poin 2 -->
-                <div class="bg-white rounded-3xl p-7 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-orangeSoft text-brand-orange group-hover:bg-brand-orange group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                <div class="bg-white rounded-3xl p-7 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-[#FF8C00]/40 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-[#FFEDD5] text-[#FF8C00] group-hover:bg-[#FF8C00] group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
                         <i class="fa-solid fa-bus-simple"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-brand-black mb-2">Armada Nyaman &amp; Terawat</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">Unit kendaraan keluaran terbaru (Avanza, Innova, Hiace Premio, hingga Big Bus Pariwisata) yang bersih dan ber-AC dingin.</p>
+                    <h3 class="text-lg font-extrabold text-[#111827] mb-2">Armada Nyaman &amp; Terawat</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Unit kendaraan terawat mulai dari Avanza, Innova, Hiace Premio, hingga bus pariwisata yang bersih dan ber-AC.</p>
                 </div>
 
-                <!-- Poin 3 -->
-                <div class="bg-white rounded-3xl p-7 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-orangeSoft text-brand-orange group-hover:bg-brand-orange group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                <div class="bg-white rounded-3xl p-7 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-[#FF8C00]/40 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-[#FFEDD5] text-[#FF8C00] group-hover:bg-[#FF8C00] group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
                         <i class="fa-solid fa-hand-holding-dollar"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-brand-black mb-2">Harga Transparan Tanpa Biaya Tersembunyi</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">Rincian fasilitas jelas sejak awal pemesanan dengan penawaran harga kompetitif sesuai anggaran Anda.</p>
+                    <h3 class="text-lg font-extrabold text-[#111827] mb-2">Harga Transparan</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Rincian fasilitas jelas sejak awal pemesanan tanpa biaya tersembunyi serta promo menarik untuk rombongan.</p>
                 </div>
 
-                <!-- Poin 4 -->
-                <div class="bg-white rounded-3xl p-7 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/40 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-orangeSoft text-brand-orange group-hover:bg-brand-orange group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                <div class="bg-white rounded-3xl p-7 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-[#FF8C00]/40 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-[#FFEDD5] text-[#FF8C00] group-hover:bg-[#FF8C00] group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
                         <i class="fa-solid fa-route"></i>
                     </div>
-                    <h3 class="text-lg font-extrabold text-brand-black mb-2">Itinerary Fleksibel</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">Bebas atur jadwal keberangkatan, spot destinasi favorit, kuliner lokal, hingga akomodasi hotel sesuai keinginan.</p>
+                    <h3 class="text-lg font-extrabold text-[#111827] mb-2">Itinerary Fleksibel</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Bebas atur jadwal keberangkatan, spot destinasi favorit, kuliner lokal, hingga akomodasi sesuai kebutuhan Anda.</p>
                 </div>
             </div>
 
-            <!-- Layanan Pendukung Tambahan (Light Cards) -->
-            <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-gray-200/70">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-200">
-                    <div>
-                        <h3 class="text-lg sm:text-xl font-extrabold text-brand-black">Layanan Perjalanan Terpadu Lainnya</h3>
-                        <p class="text-xs sm:text-sm text-gray-600">Melayani kebutuhan transportasi, rombongan instansi, tiket, hingga dokumen perjalanan.</p>
-                    </div>
+            <!-- Layanan Pendukung Tambahan -->
+            <div class="bg-[#F8FAFC] rounded-3xl p-6 sm:p-8 border border-gray-200/80">
+                <div class="mb-6 pb-4 border-b border-gray-200">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-[#111827]">Layanan Perjalanan Terpadu Lainnya</h3>
+                    <p class="text-xs sm:text-sm text-gray-600">Melayani kebutuhan transportasi rombongan dan reservasi tiket perjalanan.</p>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-between">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-between gap-4">
                         <div>
-                            <div class="flex items-center gap-2.5 font-bold text-brand-black text-sm mb-2">
-                                <i class="fa-solid fa-van-shuttle text-brand-orange"></i>
+                            <div class="flex items-center gap-2.5 font-bold text-[#111827] text-base mb-2">
+                                <i class="fa-solid fa-van-shuttle text-[#FF8C00]"></i>
                                 <span>Sewa Armada Pariwisata</span>
                             </div>
-                            <p class="text-xs text-gray-600 leading-relaxed mb-4">Hiace Commuter/Premio, Elf Long, Medium Bus &amp; Big Bus 50 Seat + Driver &amp; BBM.</p>
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                Sewa Hiace Commuter/Premio, Elf Long, Medium Bus, dan Big Bus lengkap dengan pengemudi berpengalaman serta BBM.
+                            </p>
                         </div>
-                        <button onclick="openBookingModal('Sewa Armada Pariwisata')" class="text-xs font-bold text-brand-orange hover:text-brand-orangeDark flex items-center gap-1.5 cursor-pointer">
+                        <button type="button" onclick="openBookingModal('Sewa Armada Pariwisata')" class="text-xs sm:text-sm font-bold text-[#FF8C00] hover:text-[#E07000] inline-flex items-center gap-1.5 cursor-pointer w-fit">
                             <span>Cek Harga Sewa</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
 
-                    <div class="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-between gap-4">
                         <div>
-                            <div class="flex items-center gap-2.5 font-bold text-brand-black text-sm mb-2">
-                                <i class="fa-solid fa-people-group text-brand-orange"></i>
-                                <span>Gathering &amp; Study Tour</span>
+                            <div class="flex items-center gap-2.5 font-bold text-[#111827] text-base mb-2">
+                                <i class="fa-solid fa-plane-circle-check text-[#FF8C00]"></i>
+                                <span>Tiket Pesawat</span>
                             </div>
-                            <p class="text-xs text-gray-600 leading-relaxed mb-4">Paket outbound, fun games, gala dinner, kunjungan kampus/industri &amp; dokumentasi drone.</p>
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                Bantuan reservasi tiket pesawat domestik maupun internasional untuk perjalanan pribadi, keluarga, maupun rombongan.
+                            </p>
                         </div>
-                        <button onclick="openBookingModal('Study Tour & Corporate Gathering')" class="text-xs font-bold text-brand-orange hover:text-brand-orangeDark flex items-center gap-1.5 cursor-pointer">
-                            <span>Minta Proposal</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-
-                    <div class="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center gap-2.5 font-bold text-brand-black text-sm mb-2">
-                                <i class="fa-solid fa-plane-circle-check text-brand-orange"></i>
-                                <span>Tiket Pesawat &amp; Hotel</span>
-                            </div>
-                            <p class="text-xs text-gray-600 leading-relaxed mb-4">Reservasi tiket pesawat domestik/internasional &amp; voucher hotel berbintang tarif korporat.</p>
-                        </div>
-                        <button onclick="openBookingModal('Tiket Pesawat & Voucher Hotel')" class="text-xs font-bold text-brand-orange hover:text-brand-orangeDark flex items-center gap-1.5 cursor-pointer">
-                            <span>Booking Tiket/Hotel</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-
-                    <div class="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center gap-2.5 font-bold text-brand-black text-sm mb-2">
-                                <i class="fa-solid fa-passport text-brand-orange"></i>
-                                <span>Paspor &amp; Visa Wisata</span>
-                            </div>
-                            <p class="text-xs text-gray-600 leading-relaxed mb-4">Asistensi pembuatan paspor dan pengurusan Visa mancanegara (Jepang, Korea, Schengen, dll).</p>
-                        </div>
-                        <button onclick="openBookingModal('Pengurusan Paspor & Visa')" class="text-xs font-bold text-brand-orange hover:text-brand-orangeDark flex items-center gap-1.5 cursor-pointer">
-                            <span>Konsultasi Dokumen</span>
+                        <button type="button" onclick="openBookingModal('Tiket Pesawat')" class="text-xs sm:text-sm font-bold text-[#FF8C00] hover:text-[#E07000] inline-flex items-center gap-1.5 cursor-pointer w-fit">
+                            <span>Booking Tiket Pesawat</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -423,39 +457,38 @@
         </div>
     </section>
 
-    <!-- ==================== KALKULATOR CUSTOM TRIP (LIGHT THEME) ==================== -->
-    <section id="kalkulator" class="py-16 sm:py-24 bg-slate-50 border-t border-gray-100">
+    <!-- ==================== 6. KALKULATOR ESTIMASI CUSTOM TRIP ==================== -->
+    <section id="kalkulator" class="py-16 sm:py-24 bg-[#F8FAFC] border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-gradient-to-br from-white via-brand-orangeLight/60 to-brand-orangeSoft/50 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl shadow-orange-900/5 border border-orange-200/70 text-brand-black">
+            <div class="bg-gradient-to-br from-white via-[#FFF7ED]/70 to-[#FFEDD5]/50 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl shadow-orange-900/5 border border-orange-200/70 text-[#111827]">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <!-- Form Inputs (7 Cols) -->
+                    <!-- Kolom Input Kalkulator (7 Kolom) -->
                     <div class="lg:col-span-7 space-y-6">
                         <div>
-                            <span class="inline-block px-3 py-1 rounded-full bg-brand-orangeSoft text-brand-orangeDark text-xs font-bold uppercase tracking-wider mb-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-[#FFEDD5] text-[#E07000] text-xs font-bold uppercase tracking-wider mb-2">
                                 Simulasi Real-Time
                             </span>
-                            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-black">Kalkulator Estimasi Custom Trip</h2>
-                            <p class="text-gray-600 text-sm mt-1">Atur komponen perjalanan Anda sendiri dan dapatkan perkiraan biaya seketika.</p>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111827]">Kalkulator Estimasi Custom Trip</h2>
+                            <p class="text-gray-600 text-sm mt-1">Atur tujuan, durasi perjalanan, jumlah peserta, transportasi, serta kode promo untuk melihat estimasi biaya.</p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <!-- Destinasi -->
+                            <!-- 1. Tujuan Utama -->
                             <div>
                                 <label for="calc-destinasi" class="block text-xs font-bold text-gray-700 uppercase mb-2">1. Pilih Tujuan Utama</label>
-                                <select id="calc-destinasi" class="w-full bg-white border border-gray-200 text-brand-black text-sm font-semibold rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange outline-none shadow-sm">
+                                <select id="calc-destinasi" class="w-full bg-white border border-gray-200 text-[#111827] text-sm font-semibold rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#FF8C00] focus:border-[#FF8C00] outline-none shadow-sm">
                                     <option value="450000" data-name="Yogyakarta & Sekitarnya">Yogyakarta &amp; Sekitarnya</option>
                                     <option value="550000" data-name="Bromo - Malang - Batu">Bromo - Malang - Batu</option>
                                     <option value="750000" data-name="Bali & Nusa Penida">Bali &amp; Nusa Penida</option>
                                     <option value="1150000" data-name="Labuan Bajo & Komodo">Labuan Bajo &amp; Komodo</option>
-                                    <option value="1650000" data-name="3 Negara Asia (SG / MY / TH)">3 Negara Asia (SG / MY / TH)</option>
                                 </select>
                             </div>
 
-                            <!-- Durasi Hari -->
+                            <!-- 2. Durasi Perjalanan -->
                             <div>
                                 <label for="calc-durasi" class="block text-xs font-bold text-gray-700 uppercase mb-2">2. Durasi Perjalanan</label>
-                                <select id="calc-durasi" class="w-full bg-white border border-gray-200 text-brand-black text-sm font-semibold rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange outline-none shadow-sm">
-                                    <option value="1" data-name="1 Hari (Full Day)">1 Hari (One Day Trip)</option>
+                                <select id="calc-durasi" class="w-full bg-white border border-gray-200 text-[#111827] text-sm font-semibold rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#FF8C00] focus:border-[#FF8C00] outline-none shadow-sm">
+                                    <option value="1" data-name="1 Hari">1 Hari (One Day Trip)</option>
                                     <option value="2" data-name="2 Hari 1 Malam">2 Hari 1 Malam (2H1M)</option>
                                     <option value="3" selected data-name="3 Hari 2 Malam">3 Hari 2 Malam (3H2M)</option>
                                     <option value="4" data-name="4 Hari 3 Malam">4 Hari 3 Malam (4H3M)</option>
@@ -463,58 +496,59 @@
                                 </select>
                             </div>
 
-                            <!-- Jumlah Peserta -->
-                            <div>
+                            <!-- 3. Jumlah Peserta -->
+                            <div class="sm:col-span-2">
                                 <label for="calc-peserta" class="block text-xs font-bold text-gray-700 uppercase mb-2">
-                                    3. Jumlah Peserta: <span id="calc-peserta-label" class="text-brand-orange font-extrabold">10 Orang</span>
+                                    3. Jumlah Peserta: <span id="calc-peserta-label" class="text-[#FF8C00] font-extrabold">10 Orang</span>
                                 </label>
-                                <input type="range" id="calc-peserta" min="2" max="50" value="10" class="w-full accent-brand-orange bg-orange-200 h-2 rounded-lg cursor-pointer mt-2">
+                                <input type="range" id="calc-peserta" min="2" max="50" value="10" class="w-full accent-[#FF8C00] bg-orange-200 h-2 rounded-lg cursor-pointer mt-2">
                                 <div class="flex justify-between text-[11px] font-medium text-gray-500 mt-1">
                                     <span>2 Org</span>
-                                    <span class="text-brand-orangeDark font-bold">≥15 Org (Diskon 10%)</span>
+                                    <span class="text-[#E07000] font-bold">&ge;15 Org (Diskon 10%)</span>
                                     <span>50 Org</span>
                                 </div>
                             </div>
 
-                            <!-- Kategori Hotel -->
-                            <div>
-                                <label for="calc-hotel" class="block text-xs font-bold text-gray-700 uppercase mb-2">4. Pilihan Hotel</label>
-                                <select id="calc-hotel" class="w-full bg-white border border-gray-200 text-brand-black text-sm font-semibold rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange outline-none shadow-sm">
-                                    <option value="0" data-name="Tanpa Hotel (Land Tour)">Tanpa Hotel / Homestay Hemat</option>
-                                    <option value="250000" selected data-name="Hotel Bintang 3">Hotel Bintang 3 (Twin Share)</option>
-                                    <option value="450000" data-name="Hotel Bintang 4">Hotel Bintang 4 (Twin Share)</option>
-                                    <option value="850000" data-name="Hotel Bintang 5 / Resort">Hotel Bintang 5 / Private Villa</option>
-                                </select>
+                            <!-- 4. Kode Promo -->
+                            <div class="sm:col-span-2">
+                                <label for="calc-promo" class="block text-xs font-bold text-gray-700 uppercase mb-2">4. Kode Promo</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="calc-promo" placeholder="Masukkan kode: NGELANDHEMAT" class="w-full bg-white border border-gray-200 text-[#111827] text-sm font-semibold rounded-xl px-4 py-2.5 uppercase focus:ring-2 focus:ring-[#FF8C00] focus:border-[#FF8C00] outline-none shadow-sm">
+                                    <button type="button" onclick="calculateCustomTrip()" class="px-4 py-2.5 bg-[#111827] hover:bg-gray-800 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shrink-0">
+                                        Terapkan
+                                    </button>
+                                </div>
+                                <p id="promo-feedback" class="hidden text-xs font-semibold text-green-700 mt-1.5"></p>
                             </div>
 
-                            <!-- Jenis Transportasi -->
+                            <!-- 5. Pilihan Transportasi -->
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-bold text-gray-700 uppercase mb-2">5. Pilihan Transportasi</label>
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="transport-options">
-                                    <button type="button" data-cost="150000" data-name="MPV (Avanza/Innova)" class="transport-btn active bg-brand-orange text-white border border-brand-orange rounded-xl p-2.5 text-xs font-bold text-center shadow-sm transition-all cursor-pointer">
+                                    <button type="button" data-cost="150000" data-name="MPV (Avanza/Innova)" class="transport-btn active bg-[#FF8C00] text-white border border-[#FF8C00] rounded-xl p-2.5 text-xs font-bold text-center shadow-sm transition-all cursor-pointer">
                                         <i class="fa-solid fa-car block text-base mb-1"></i>
                                         MPV / Innova
                                     </button>
-                                    <button type="button" data-cost="130000" data-name="Hiace Commuter/Premio" class="transport-btn bg-white text-gray-700 border border-gray-200 hover:border-brand-orange hover:text-brand-orange rounded-xl p-2.5 text-xs font-bold text-center shadow-sm transition-all cursor-pointer">
+                                    <button type="button" data-cost="130000" data-name="Toyota Hiace" class="transport-btn bg-white text-gray-700 border border-gray-200 hover:border-[#FF8C00] hover:text-[#FF8C00] rounded-xl p-2.5 text-xs font-bold text-center shadow-sm transition-all cursor-pointer">
                                         <i class="fa-solid fa-van-shuttle block text-base mb-1"></i>
                                         Toyota Hiace
                                     </button>
-                                    <button type="button" data-cost="110000" data-name="Medium Bus (33 Seat)" class="transport-btn bg-white text-gray-700 border border-gray-200 hover:border-brand-orange hover:text-brand-orange rounded-xl p-2.5 text-xs font-bold text-center shadow-sm transition-all cursor-pointer">
+                                    <button type="button" data-cost="110000" data-name="Medium Bus" class="transport-btn bg-white text-gray-700 border border-gray-200 hover:border-[#FF8C00] hover:text-[#FF8C00] rounded-xl p-2.5 text-xs font-bold text-center shadow-sm transition-all cursor-pointer">
                                         <i class="fa-solid fa-bus block text-base mb-1"></i>
                                         Medium Bus
                                     </button>
-                                    <button type="button" data-cost="95000" data-name="Big Bus Pariwisata" class="transport-btn bg-white text-gray-700 border border-gray-200 hover:border-brand-orange hover:text-brand-orange rounded-xl p-2.5 text-xs font-bold text-center shadow-sm transition-all cursor-pointer">
+                                    <button type="button" data-cost="95000" data-name="Big Bus Pariwisata" class="transport-btn bg-white text-gray-700 border border-gray-200 hover:border-[#FF8C00] hover:text-[#FF8C00] rounded-xl p-2.5 text-xs font-bold text-center shadow-sm transition-all cursor-pointer">
                                         <i class="fa-solid fa-bus-simple block text-base mb-1"></i>
-                                        Big Bus 50 Seat
+                                        Big Bus
                                     </button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Result Card (5 Cols) -->
+                    <!-- Kolom Hasil Estimasi (5 Kolom) -->
                     <div class="lg:col-span-5">
-                        <div class="bg-white text-brand-black rounded-3xl p-6 sm:p-8 shadow-lg border border-orange-100">
+                        <div class="bg-white text-[#111827] rounded-3xl p-6 sm:p-8 shadow-lg border border-orange-100">
                             <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-5">
                                 <span class="text-xs font-extrabold uppercase tracking-wider text-gray-400">Ringkasan Estimasi</span>
                                 <span id="group-discount-badge" class="hidden px-2.5 py-1 rounded-full bg-green-100 text-green-700 text-[11px] font-bold">
@@ -523,39 +557,35 @@
                             </div>
 
                             <ul class="space-y-3 text-sm mb-6">
-                                <li class="flex justify-between">
+                                <li class="flex justify-between gap-3">
                                     <span class="text-gray-500">Tujuan:</span>
                                     <span id="summary-dest" class="font-bold text-right">Yogyakarta &amp; Sekitarnya</span>
                                 </li>
-                                <li class="flex justify-between">
+                                <li class="flex justify-between gap-3">
                                     <span class="text-gray-500">Durasi &amp; Peserta:</span>
-                                    <span id="summary-durasi-pax" class="font-bold text-right">3H2M • 10 Orang</span>
+                                    <span id="summary-durasi-pax" class="font-bold text-right">3 Hari 2 Malam &bull; 10 Orang</span>
                                 </li>
-                                <li class="flex justify-between">
-                                    <span class="text-gray-500">Hotel:</span>
-                                    <span id="summary-hotel" class="font-bold text-right">Hotel Bintang 3</span>
-                                </li>
-                                <li class="flex justify-between">
+                                <li class="flex justify-between gap-3">
                                     <span class="text-gray-500">Transportasi:</span>
                                     <span id="summary-transport" class="font-bold text-right">MPV (Avanza/Innova)</span>
                                 </li>
                             </ul>
 
-                            <div class="bg-brand-orangeLight rounded-2xl p-4 mb-6 border border-brand-orange/25">
+                            <div class="bg-[#FFF7ED] rounded-2xl p-4 mb-6 border border-[#FF8C00]/25">
                                 <div class="text-xs font-semibold text-gray-600">Estimasi Biaya Per Orang:</div>
-                                <div id="calc-per-pax" class="text-2xl sm:text-3xl font-extrabold text-brand-orange mt-0.5">Rp 1.650.000</div>
-                                <div class="text-xs text-gray-600 mt-2 pt-2 border-t border-brand-orange/20 flex justify-between">
+                                <div id="calc-per-pax" class="text-2xl sm:text-3xl font-extrabold text-[#FF8C00] mt-0.5">Rp 0</div>
+                                <div class="text-xs text-gray-600 mt-2 pt-2 border-t border-[#FF8C00]/20 flex justify-between">
                                     <span>Total Estimasi Rombongan:</span>
-                                    <span id="calc-total" class="font-extrabold text-brand-black">Rp 16.500.000</span>
+                                    <span id="calc-total" class="font-extrabold text-[#111827]">Rp 0</span>
                                 </div>
                             </div>
 
                             <button type="button" onclick="sendCustomTripToBooking()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
                                 <i class="fa-brands fa-whatsapp text-lg"></i>
-                                <span>Kirim Penawaran ke WhatsApp</span>
+                                <span>Pesan &amp; Kirim ke WhatsApp</span>
                             </button>
                             <p class="text-[11px] text-gray-400 text-center mt-3">
-                                *Harga bersifat estimasi dan dapat disesuaikan dengan detail itinerary Anda.
+                                *Estimasi awal dan dapat disesuaikan dengan detail itinerary serta tanggal keberangkatan.
                             </p>
                         </div>
                     </div>
@@ -564,75 +594,72 @@
         </div>
     </section>
 
-    <!-- ==================== TESTIMONI PELANGGAN (LIGHT THEME) ==================== -->
+    <!-- ==================== 7. TESTIMONI PELANGGAN ==================== -->
     <section id="testimoni" class="py-16 sm:py-24 bg-white border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="inline-block px-3 py-1 rounded-full bg-brand-orangeSoft text-brand-orangeDark font-bold text-xs uppercase tracking-wider">Apa Kata Mereka</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-black mt-2">Testimoni Pelanggan &amp; Instansi</h2>
-                <p class="text-gray-600 mt-3 text-sm sm:text-base">Kepuasan dan senyum pelanggan adalah prioritas utama dalam setiap perjalanan bersama Ngeland Tour &amp; Travel.</p>
+                <span class="inline-block px-3 py-1 rounded-full bg-[#FFEDD5] text-[#E07000] font-bold text-xs uppercase tracking-wider">Apa Kata Mereka</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-[#111827] mt-2">Testimoni Pelanggan</h2>
+                <p class="text-gray-600 mt-3 text-sm sm:text-base">Pengalaman liburan seru dan terorganisir bersama Ngeland Tour &amp; Travel.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Testimoni 1 -->
                 <div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-lg transition-shadow border border-gray-200/80 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center gap-1 text-brand-orange text-sm mb-4">
+                        <div class="flex items-center gap-1 text-[#FF8C00] text-sm mb-4">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
                         <p class="text-gray-700 text-sm leading-relaxed italic mb-6">
-                            "Alhamdulillah acara Corporate Gathering kantor kami ke Yogyakarta &amp; Borobudur berjalan sangat lancar. Busnya baru, bersih, tour leader-nya super seru dan sangat membantu dokumentasi!"
+                            "Perjalanan keluarga ke Yogyakarta berjalan sangat lancar. Armada bersih, jadwal santai, dan tour leader-nya ramah serta membantu dokumentasi foto di setiap destinasi."
                         </p>
                     </div>
                     <div class="flex items-center gap-3.5 pt-4 border-t border-gray-100">
-                        <div class="w-11 h-11 rounded-full bg-brand-orange text-white font-bold flex items-center justify-center text-sm">
+                        <div class="w-11 h-11 rounded-full bg-[#FF8C00] text-white font-bold flex items-center justify-center text-sm">
                             RH
                         </div>
                         <div>
-                            <h4 class="font-bold text-brand-black text-sm">Rizky Hidayatullah</h4>
-                            <p class="text-xs text-gray-500">HRD Manager • PT Mandiri Sejahtera Jakarta</p>
+                            <h4 class="font-bold text-[#111827] text-sm">Rizky Hidayatullah</h4>
+                            <p class="text-xs text-gray-500">Family Trip Yogyakarta &bull; Jakarta</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Testimoni 2 -->
                 <div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-lg transition-shadow border border-gray-200/80 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center gap-1 text-brand-orange text-sm mb-4">
+                        <div class="flex items-center gap-1 text-[#FF8C00] text-sm mb-4">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
                         <p class="text-gray-700 text-sm leading-relaxed italic mb-6">
-                            "Ambil paket Honeymoon Romantis Ubud lewat Ngeland Tour bener-bener memuaskan. Candle light dinner di Jimbaran romantis banget, jadwal santai tapi semua spot hits ter-cover."
+                            "Ambil paket Honeymoon Ubud lewat Ngeland Tour bener-bener memuaskan. Villa nyaman, alur perjalanan rapi, dan admin cepat merespons sejak awal konsultasi."
                         </p>
                     </div>
                     <div class="flex items-center gap-3.5 pt-4 border-t border-gray-100">
-                        <div class="w-11 h-11 rounded-full bg-brand-orangeSoft text-brand-orangeDark font-extrabold flex items-center justify-center text-sm">
+                        <div class="w-11 h-11 rounded-full bg-[#FFEDD5] text-[#E07000] font-extrabold flex items-center justify-center text-sm">
                             AN
                         </div>
                         <div>
-                            <h4 class="font-bold text-brand-black text-sm">Anisa &amp; Dimas Pratama</h4>
-                            <p class="text-xs text-gray-500">Paket Honeymoon Bali • Bandung</p>
+                            <h4 class="font-bold text-[#111827] text-sm">Anisa &amp; Dimas Pratama</h4>
+                            <p class="text-xs text-gray-500">Honeymoon Ubud Bali &bull; Bandung</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Testimoni 3 -->
                 <div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-lg transition-shadow border border-gray-200/80 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center gap-1 text-brand-orange text-sm mb-4">
+                        <div class="flex items-center gap-1 text-[#FF8C00] text-sm mb-4">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
                         <p class="text-gray-700 text-sm leading-relaxed italic mb-6">
-                            "Trip 3 Negara Asia (Singapura - Malaysia - Thailand) bareng keluarga besar sangat terorganisir. Mulai dari pengurusan tiket pesawat, hotel, sampai kuliner halal semuanya terjamin."
+                            "Ikut open trip Labuan Bajo &amp; Bromo bareng Ngeland Tour sangat berkesan. Harga transparan, itinerary jelas, dan suasananya hangat sejak hari pertama."
                         </p>
                     </div>
                     <div class="flex items-center gap-3.5 pt-4 border-t border-gray-100">
-                        <div class="w-11 h-11 rounded-full bg-brand-orange text-white font-bold flex items-center justify-center text-sm">
+                        <div class="w-11 h-11 rounded-full bg-[#FF8C00] text-white font-bold flex items-center justify-center text-sm">
                             SW
                         </div>
                         <div>
-                            <h4 class="font-bold text-brand-black text-sm">Dr. Siti Wahyuni</h4>
-                            <p class="text-xs text-gray-500">Family Trip 3 Negara • Surabaya</p>
+                            <h4 class="font-bold text-[#111827] text-sm">Siti Wahyuni</h4>
+                            <p class="text-xs text-gray-500">Open Trip Nusantara &bull; Surabaya</p>
                         </div>
                     </div>
                 </div>
@@ -640,86 +667,120 @@
         </div>
     </section>
 
-    <!-- ==================== FOOTER & KONTAK (LIGHT THEME) ==================== -->
-    <footer id="kontak" class="bg-slate-50 text-gray-700 pt-16 pb-10 border-t border-gray-200">
+    <!-- ==================== 8. FOOTER & KONTAK ==================== -->
+    <footer id="kontak" class="bg-[#F8FAFC] text-gray-700 pt-16 pb-10 border-t border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-200">
-                <!-- Brand Info -->
+                <!-- Brand & Media Sosial + Google Maps -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-11 h-11">
-                            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="60" cy="60" r="54" fill="#FF8C00"/>
-                                <circle cx="60" cy="60" r="42" fill="#111827"/>
-                                <text x="60" y="72" font-family="'Pacifico', cursive" font-size="30" fill="#FF8C00" stroke="#FFFFFF" stroke-width="1.5" text-anchor="middle">NT</text>
-                            </svg>
+                        <img
+                            src="logo.jpeg"
+                            alt="Ngeland Tour & Travel"
+                            onerror="this.classList.add('hidden'); document.getElementById('footer-logo-fallback').classList.remove('hidden');"
+                            class="h-12 w-auto object-contain"
+                        />
+                        <div id="footer-logo-fallback" class="hidden w-11 h-11 rounded-xl bg-[#111827] border-2 border-[#FF8C00] flex items-center justify-center">
+                            <span class="font-script text-[#FF8C00] text-base leading-none">NT</span>
                         </div>
                         <div>
-                            <span class="font-script text-2xl text-brand-orange block leading-none">Ngeland <span class="text-brand-black">Tour</span></span>
+                            <span class="font-script text-2xl text-[#FF8C00] block leading-none">Ngeland <span class="text-[#111827]">Tour</span></span>
                             <span class="text-[10px] font-extrabold tracking-[0.2em] text-gray-500 uppercase">Tour &amp; Travel</span>
                         </div>
                     </div>
                     <p class="text-sm text-gray-600 leading-relaxed">
-                        Biro perjalanan wisata terpercaya yang menghadirkan pengalaman liburan domestik &amp; internasional terbaik dengan pelayanan sepenuh hati.
+                        Biro perjalanan wisata yang menghadirkan pengalaman liburan terencana, nyaman, dan berkesan.
                     </p>
-                    <!-- Social Links -->
-                    <div class="flex items-center gap-3 pt-2">
-                        <a href="#kontak" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-brand-orange hover:border-brand-orange text-gray-700 hover:text-white flex items-center justify-center transition-colors shadow-sm">
-                            <i class="fa-brands fa-instagram"></i>
+
+                    <!-- Tautan Instagram, Threads (menggantikan TikTok), dan Google Maps -->
+                    <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                        <!-- Instagram -->
+                        <a
+                            href="https://www.instagram.com/ngelandtourjogja?bqrl=bGFuY2I3MHp4dWx2"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram Ngelandtourjogja"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-gray-200 hover:bg-[#FF8C00] hover:border-[#FF8C00] text-gray-700 hover:text-white text-xs font-bold transition-colors shadow-sm"
+                        >
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>@ngelandtour</span>
                         </a>
-                        <a href="#kontak" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-brand-orange hover:border-brand-orange text-gray-700 hover:text-white flex items-center justify-center transition-colors shadow-sm">
-                            <i class="fa-brands fa-tiktok"></i>
+
+                        <!-- Threads (menggantikan TikTok) -->
+                        <a
+                            href="https://www.threads.net/@ngelandtourjogja"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Threads Ngeland Tour & Travel"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-gray-200 hover:bg-[#FF8C00] hover:border-[#FF8C00] text-gray-700 hover:text-white text-xs font-bold transition-colors shadow-sm"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                                <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.762 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.926 5.207 5.228.024.72-.047 1.41-.207 2.065.724.33 1.354.76 1.874 1.292 1.158 1.186 1.67 2.742 1.484 4.502-.213 2.01-1.278 3.694-3.081 4.867C16.57 23.437 14.544 24 12.186 24zm.317-9.825c-1.855.107-3.014.872-2.953 1.95.058 1.036 1.15 1.564 2.487 1.49 1.132-.062 1.988-.48 2.545-1.242.404-.553.65-1.284.733-2.172a11.79 11.79 0 0 0-2.812-.026z"/>
+                            </svg>
+                            <span>Threads</span>
                         </a>
-                        <a href="#kontak" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-brand-orange hover:border-brand-orange text-gray-700 hover:text-white flex items-center justify-center transition-colors shadow-sm">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
-                        <a href="#kontak" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-brand-orange hover:border-brand-orange text-gray-700 hover:text-white flex items-center justify-center transition-colors shadow-sm">
-                            <i class="fa-brands fa-youtube"></i>
+
+                        <!-- Google Maps -->
+                        <a
+                            href="https://maps.app.goo.gl/TyvmEacN4UxXgUyz6"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Lokasi Ngeland Tour & Travel di Google Maps"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-gray-200 hover:bg-[#FF8C00] hover:border-[#FF8C00] text-gray-700 hover:text-white text-xs font-bold transition-colors shadow-sm"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <span>Lihat Peta Lokasi</span>
                         </a>
                     </div>
                 </div>
 
                 <!-- Paket Populer -->
                 <div>
-                    <h4 class="text-brand-black font-extrabold text-base mb-4">Paket Unggulan</h4>
+                    <h4 class="text-[#111827] font-extrabold text-base mb-4">Paket Unggulan</h4>
                     <ul class="space-y-2.5 text-sm text-gray-600">
-                        <li><a href="#paket-wisata" class="hover:text-brand-orange transition-colors">Yogyakarta Heritage &amp; Alam</a></li>
-                        <li><a href="#paket-wisata" class="hover:text-brand-orange transition-colors">Bali &amp; Nusa Penida Eksotis</a></li>
-                        <li><a href="#paket-wisata" class="hover:text-brand-orange transition-colors">Bromo &amp; Malang Adventure</a></li>
-                        <li><a href="#paket-wisata" class="hover:text-brand-orange transition-colors">Labuan Bajo Sailing Komodo</a></li>
+                        <li><a href="#paket-wisata" class="hover:text-[#FF8C00] transition-colors">Yogyakarta Heritage &amp; Alam</a></li>
+                        <li><a href="#paket-wisata" class="hover:text-[#FF8C00] transition-colors">Bali &amp; Nusa Penida Eksotis</a></li>
+                        <li><a href="#paket-wisata" class="hover:text-[#FF8C00] transition-colors">Bromo &amp; Malang Adventure</a></li>
+                        <li><a href="#paket-wisata" class="hover:text-[#FF8C00] transition-colors">Labuan Bajo Sailing Komodo</a></li>
+                        <li><a href="#paket-wisata" class="hover:text-[#FF8C00] transition-colors">Honeymoon Romantis Ubud</a></li>
                     </ul>
                 </div>
 
-                <!-- Layanan Kami -->
+                <!-- Navigasi & Layanan -->
                 <div>
-                    <h4 class="text-brand-black font-extrabold text-base mb-4">Navigasi &amp; Layanan</h4>
+                    <h4 class="text-[#111827] font-extrabold text-base mb-4">Navigasi &amp; Layanan</h4>
                     <ul class="space-y-2.5 text-sm text-gray-600">
-                        <li><a href="#beranda" class="hover:text-brand-orange transition-colors">Beranda Utama</a></li>
-                        <li><a href="#layanan" class="hover:text-brand-orange transition-colors">Sewa Hiace, Elf &amp; Big Bus</a></li>
-                        <li><a href="#layanan" class="hover:text-brand-orange transition-colors">Study Tour &amp; Corporate Gathering</a></li>
-                        <li><a href="#kalkulator" class="hover:text-brand-orange transition-colors">Kalkulator Custom Trip</a></li>
-                        <li><a href="#testimoni" class="hover:text-brand-orange transition-colors">Testimoni Pelanggan</a></li>
+                        <li><a href="#beranda" class="hover:text-[#FF8C00] transition-colors">Beranda Utama</a></li>
+                        <li><a href="#layanan" class="hover:text-[#FF8C00] transition-colors">Sewa Armada Pariwisata</a></li>
+                        <li><a href="#layanan" class="hover:text-[#FF8C00] transition-colors">Tiket Pesawat</a></li>
+                        <li><a href="#kalkulator" class="hover:text-[#FF8C00] transition-colors">Kalkulator Custom Trip</a></li>
+                        <li><a href="#testimoni" class="hover:text-[#FF8C00] transition-colors">Testimoni Pelanggan</a></li>
                     </ul>
                 </div>
 
                 <!-- Kontak Kantor -->
                 <div>
-                    <h4 class="text-brand-black font-extrabold text-base mb-4">Kantor Yogyakarta</h4>
+                    <h4 class="text-[#111827] font-extrabold text-base mb-4">Kantor</h4>
                     <ul class="space-y-3 text-sm text-gray-600">
                         <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-location-dot text-brand-orange mt-1"></i>
-                            <span>Jl. Taman Siswa Mg II No. 1525, Nyutran, Kota Yogyakarta, DIY 55151</span>
+                            <i class="fa-solid fa-location-dot text-[#FF8C00] mt-1"></i>
+                            <a href="https://maps.google.com/?q=Yogyakarta" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF8C00] transition-colors">
+                                Jl. Taman Siswa MG II No. 1525, Nyutran, Kota Yogyakarta, DIY 55151
+                            </a>
                         </li>
                         <li class="flex items-center gap-3">
-                            <i class="fa-brands fa-whatsapp text-brand-orange text-base"></i>
-                            <span class="font-semibold text-brand-black">+62 82142122120 (Admin)</span>
+                            <i class="fa-brands fa-whatsapp text-[#FF8C00] text-base"></i>
+                            <span class="font-semibold text-[#111827]">+62 82142122120</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <i class="fa-regular fa-envelope text-brand-orange"></i>
-                            <span>halo@ngelandtour.co.id</span>
+                            <i class="fa-regular fa-envelope text-[#FF8C00]"></i>
+                            <span>admin@ngelandtour.com</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <i class="fa-regular fa-clock text-brand-orange"></i>
+                            <i class="fa-regular fa-clock text-[#FF8C00]"></i>
                             <span>Senin - Sabtu: 08.00 - 20.00 WIB</span>
                         </li>
                     </ul>
@@ -728,82 +789,71 @@
 
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
                 <p>&copy; 2026 Ngeland Tour &amp; Travel. Seluruh Hak Cipta Dilindungi.</p>
-                <p class="font-semibold text-gray-600">Member Resmi ASITA &amp; HPI Indonesia</p>
+                <p class="font-semibold text-gray-600">Yogyakarta &bull; Indonesia</p>
             </div>
         </div>
     </footer>
 
-    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
-    <button onclick="openBookingModal('Konsultasi Cepat via WhatsApp')" aria-label="Chat WhatsApp" class="fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white px-4 py-3.5 rounded-full shadow-xl flex items-center gap-2.5 transition-transform hover:scale-105 cursor-pointer group">
+    <!-- Tombol WhatsApp Mengambang -->
+    <button type="button" onclick="openBookingModal('Konsultasi Cepat via WhatsApp')" aria-label="Chat WhatsApp" class="fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white px-4 py-3.5 rounded-full shadow-xl flex items-center gap-2.5 transition-transform hover:scale-105 cursor-pointer">
         <i class="fa-brands fa-whatsapp text-2xl"></i>
         <span class="hidden sm:inline font-bold text-sm">Chat Admin</span>
     </button>
 
-    <!-- ==================== MODAL DETAIL ITINERARY (LIGHT THEME) ==================== -->
+    <!-- ==================== MODAL DETAIL ITINERARY ==================== -->
     <div id="itinerary-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-gray-100 flex flex-col">
-            <!-- Modal Header -->
-            <div class="bg-brand-orangeLight border-b border-orange-100 px-6 py-5 flex items-center justify-between">
+            <div class="bg-[#FFF7ED] border-b border-orange-100 px-6 py-5 flex items-center justify-between">
                 <div>
-                    <span id="modal-itin-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-orange text-white">Private Trip</span>
-                    <h3 id="modal-itin-title" class="text-lg sm:text-xl font-extrabold text-brand-black mt-1">Judul Paket Wisata</h3>
+                    <span id="modal-itin-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF8C00] text-white">Private Trip</span>
+                    <h3 id="modal-itin-title" class="text-lg sm:text-xl font-extrabold text-[#111827] mt-1">Judul Paket Wisata</h3>
                 </div>
-                <button onclick="closeItineraryModal()" class="w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-brand-orange hover:text-white hover:border-brand-orange text-gray-600 flex items-center justify-center transition-colors cursor-pointer">
+                <button type="button" onclick="closeItineraryModal()" aria-label="Tutup Detail Itinerary" class="w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-[#FF8C00] hover:text-white hover:border-[#FF8C00] text-gray-600 flex items-center justify-center transition-colors cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <!-- Modal Body (Scrollable) -->
             <div class="p-6 overflow-y-auto space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-4 bg-brand-orangeLight p-4 rounded-2xl border border-brand-orange/20">
+                <div class="flex flex-wrap items-center justify-between gap-4 bg-[#FFF7ED] p-4 rounded-2xl border border-[#FF8C00]/20">
                     <div>
                         <span class="text-xs text-gray-600 block">Harga Mulai Dari</span>
-                        <span id="modal-itin-price" class="text-2xl font-extrabold text-brand-orange">Rp 1.450.000</span>
+                        <span id="modal-itin-price" class="text-2xl font-extrabold text-[#FF8C00]">Rp 1.450.000</span>
                     </div>
                     <div class="text-right">
                         <span class="text-xs text-gray-600 block">Durasi Perjalanan</span>
-                        <span id="modal-itin-duration" class="text-sm font-bold text-brand-black">3 Hari 2 Malam</span>
+                        <span id="modal-itin-duration" class="text-sm font-bold text-[#111827]">3 Hari 2 Malam</span>
                     </div>
                 </div>
 
-                <!-- Rincian Jadwal -->
                 <div>
-                    <h4 class="font-extrabold text-brand-black text-base mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-calendar-days text-brand-orange"></i>
+                    <h4 class="font-extrabold text-[#111827] text-base mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-days text-[#FF8C00]"></i>
                         <span>Rincian Itinerary Perjalanan</span>
                     </h4>
-                    <div id="modal-itin-schedule" class="space-y-3 border-l-2 border-brand-orange ml-2 pl-4">
-                        <!-- Injected via JS -->
-                    </div>
+                    <div id="modal-itin-schedule" class="space-y-3 border-l-2 border-[#FF8C00] ml-2 pl-4"></div>
                 </div>
 
-                <!-- Include & Exclude -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     <div class="bg-green-50/70 border border-green-100 rounded-2xl p-4">
                         <h5 class="font-bold text-green-800 text-sm mb-2 flex items-center gap-1.5">
                             <i class="fa-solid fa-circle-check text-green-600"></i> Fasilitas Termasuk
                         </h5>
-                        <ul id="modal-itin-include" class="text-xs text-gray-700 space-y-1.5">
-                            <!-- Injected via JS -->
-                        </ul>
+                        <ul id="modal-itin-include" class="text-xs text-gray-700 space-y-1.5"></ul>
                     </div>
                     <div class="bg-red-50/70 border border-red-100 rounded-2xl p-4">
                         <h5 class="font-bold text-red-800 text-sm mb-2 flex items-center gap-1.5">
                             <i class="fa-solid fa-circle-xmark text-red-500"></i> Tidak Termasuk
                         </h5>
-                        <ul id="modal-itin-exclude" class="text-xs text-gray-700 space-y-1.5">
-                            <!-- Injected via JS -->
-                        </ul>
+                        <ul id="modal-itin-exclude" class="text-xs text-gray-700 space-y-1.5"></ul>
                     </div>
                 </div>
             </div>
 
-            <!-- Modal Footer -->
-            <div class="px-6 py-4 bg-slate-50 border-t border-gray-100 flex items-center justify-end gap-3">
-                <button onclick="closeItineraryModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer">
+            <div class="px-6 py-4 bg-[#F8FAFC] border-t border-gray-100 flex items-center justify-end gap-3">
+                <button type="button" onclick="closeItineraryModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer">
                     Tutup
                 </button>
-                <button id="modal-itin-book-btn" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-green-600 hover:bg-green-700 text-white shadow-md transition-colors flex items-center gap-2 cursor-pointer">
+                <button type="button" id="modal-itin-book-btn" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-green-600 hover:bg-green-700 text-white shadow-md transition-colors flex items-center gap-2 cursor-pointer">
                     <i class="fa-brands fa-whatsapp text-base"></i>
                     <span>Pesan via WhatsApp</span>
                 </button>
@@ -811,64 +861,63 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL PEMESANAN / BOOKING (LIGHT THEME) ==================== -->
+    <!-- ==================== MODAL PEMESANAN / WHATSAPP ==================== -->
     <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-100">
-            <div class="bg-brand-orangeLight border-b border-orange-100 px-6 py-5 flex items-center justify-between">
+            <div class="bg-[#FFF7ED] border-b border-orange-100 px-6 py-5 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-[#FF8C00] text-white flex items-center justify-center shadow-sm">
                         <i class="fa-solid fa-headset"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-extrabold text-brand-black">Formulir Pemesanan</h3>
-                        <p class="text-xs text-gray-600">Terhubung langsung dengan Konsultan Ngeland Tour</p>
+                        <h3 class="text-lg font-extrabold text-[#111827]">Formulir Pemesanan</h3>
+                        <p class="text-xs text-gray-600">Terhubung langsung ke WhatsApp Admin Ngeland Tour</p>
                     </div>
                 </div>
-                <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-brand-orange hover:text-white hover:border-brand-orange text-gray-600 flex items-center justify-center transition-colors cursor-pointer">
+                <button type="button" onclick="closeBookingModal()" aria-label="Tutup Formulir Pemesanan" class="w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-[#FF8C00] hover:text-white hover:border-[#FF8C00] text-gray-600 flex items-center justify-center transition-colors cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <form id="booking-form" class="p-6 space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Paket / Layanan Dipilih</label>
-                    <input type="text" id="book-package" readonly class="w-full bg-brand-orangeLight border border-brand-orange/30 text-brand-black font-bold text-sm rounded-xl px-4 py-2.5">
+                    <label for="book-package" class="block text-xs font-bold text-gray-600 uppercase mb-1">Paket / Layanan Dipilih</label>
+                    <input type="text" id="book-package" readonly class="w-full bg-[#FFF7ED] border border-[#FF8C00]/30 text-[#111827] font-bold text-sm rounded-xl px-4 py-2.5">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="book-name" class="block text-xs font-bold text-gray-600 uppercase mb-1">Nama Lengkap *</label>
-                        <input type="text" id="book-name" required placeholder="Contoh: Budi Santoso" class="w-full bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-orange outline-none">
+                        <input type="text" id="book-name" required placeholder="Contoh: Budi Santoso" class="w-full bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-[#FF8C00] outline-none">
                     </div>
                     <div>
                         <label for="book-wa" class="block text-xs font-bold text-gray-600 uppercase mb-1">No. WhatsApp *</label>
-                        <input type="tel" id="book-wa" required placeholder="0812xxxxxxxx" class="w-full bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-orange outline-none">
+                        <input type="tel" id="book-wa" required placeholder="0812xxxxxxxx" class="w-full bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-[#FF8C00] outline-none">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="book-date" class="block text-xs font-bold text-gray-600 uppercase mb-1">Rencana Tanggal</label>
-                        <input type="date" id="book-date" class="w-full bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-orange outline-none">
+                        <input type="date" id="book-date" class="w-full bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-[#FF8C00] outline-none">
                     </div>
                     <div>
                         <label for="book-pax" class="block text-xs font-bold text-gray-600 uppercase mb-1">Jumlah Peserta</label>
-                        <input type="number" id="book-pax" min="1" value="2" class="w-full bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-orange outline-none">
+                        <input type="number" id="book-pax" min="1" value="2" class="w-full bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-[#FF8C00] outline-none">
                     </div>
                 </div>
 
                 <div>
                     <label for="book-notes" class="block text-xs font-bold text-gray-600 uppercase mb-1">Catatan Tambahan (Opsional)</label>
-                    <textarea id="book-notes" rows="2" placeholder="Misal: Request penjemputan di Bandara YIA / Stasiun Tugu..." class="w-full bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-orange outline-none"></textarea>
+                    <textarea id="book-notes" rows="2" placeholder="Misal: Penjemputan di Stasiun Tugu / Bandara YIA..." class="w-full bg-gray-50 border border-gray-200 text-sm rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-[#FF8C00] outline-none"></textarea>
                 </div>
 
-                <!-- Feedback Toast inside Modal -->
                 <div id="booking-success-msg" class="hidden bg-green-50 border border-green-200 text-green-800 rounded-xl p-3.5 text-xs font-semibold flex items-center gap-2">
                     <i class="fa-solid fa-circle-check text-green-600 text-base"></i>
-                    <span>Permintaan terkirim! Mengarahkan ke WhatsApp Admin Ngeland Tour...</span>
+                    <span>Data siap! Membuka WhatsApp Admin Ngeland Tour...</span>
                 </div>
 
-                <div class="pt-2 flex gap-3">
+                <div class="pt-2">
                     <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
                         <span>Kirim &amp; Chat via WhatsApp</span>
@@ -878,16 +927,16 @@
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
     <script>
-        // Data Katalog Paket Wisata
+        // Data paket wisata unggulan
         const tourPackages = [
             {
                 id: 1,
                 slug: "yogyakarta",
                 title: "Yogyakarta Heritage & Alam",
                 category: "private-trip",
-                categoryLabel: "Private Trip • Favorit",
+                categoryLabel: "Private Trip \u2022 Favorit",
                 duration: "3H2M",
                 durationFull: "3 Hari 2 Malam",
                 rating: "4.9",
@@ -895,22 +944,23 @@
                 price: 1450000,
                 priceFormatted: "Rp 1.450.000",
                 unit: "/pax",
+                promoBadge: "Gratis Dokumentasi",
                 image: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=80",
                 highlights: ["Candi Borobudur & Prambanan", "Jeep Lava Tour Merapi", "Heha Sky View & Malioboro"],
                 itinerary: [
-                    { day: "Hari 1", desc: "Penjemputan Bandara YIA / Stasiun Tugu, Candi Borobudur, Svargabumi, & Wisata Kuliner Malioboro." },
-                    { day: "Hari 2", desc: "Sunrise Lava Tour Merapi dengan Jeep, Museum Ullen Sentalu, Candi Prambanan, & Sunset Heha Sky View." },
-                    { day: "Hari 3", desc: "Taman Sari Water Castle, Belanja Bakpia & Batik Khas Jogja, pengantaran kembali ke Bandara/Stasiun." }
+                    { day: "Hari 1", desc: "Penjemputan di Yogyakarta, kunjungan Candi Borobudur, Svargabumi, dan wisata kuliner malam di Malioboro." },
+                    { day: "Hari 2", desc: "Pagi hari Lava Tour Merapi menggunakan Jeep, Museum Ullen Sentalu, Candi Prambanan, dan sore di Heha Sky View." },
+                    { day: "Hari 3", desc: "Wisata sejarah Taman Sari, belanja oleh-oleh khas Jogja, lalu pengantaran kembali sesuai jadwal kepulangan." }
                 ],
-                includes: ["Transportasi AC Private & BBM", "Hotel Bintang 3 (2 Malam)", "Tiket Masuk Semua Wisata", "Makan 6x + Air Mineral", "Driver merangkap Tour Leader"],
-                excludes: ["Tiket Pesawat / Kereta Api", "Pengeluaran Pribadi", "Tipping Guide (Sukarela)"]
+                includes: ["Transportasi AC Private & BBM", "Tiket Masuk Objek Wisata", "Makan Sesuai Program + Air Mineral", "Driver / Tour Leader Ramah", "Dokumentasi Perjalanan"],
+                excludes: ["Tiket Pesawat atau Kereta Api", "Pengeluaran Pribadi", "Tipping (Sukarela)"]
             },
             {
                 id: 2,
                 slug: "bali",
                 title: "Bali & Nusa Penida Eksotis",
                 category: "open-trip",
-                categoryLabel: "Open Trip • Best Seller",
+                categoryLabel: "Open Trip \u2022 Best Seller",
                 duration: "4H3M",
                 durationFull: "4 Hari 3 Malam",
                 rating: "4.9",
@@ -918,23 +968,24 @@
                 price: 2650000,
                 priceFormatted: "Rp 2.650.000",
                 unit: "/pax",
+                promoBadge: "Fastboat PP",
                 image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80",
-                highlights: ["Kelingking Beach Nusa Penida", "Pura Ulun Danu Bedugul", "Tari Kecak Uluwatu"],
+                highlights: ["Kelingking Beach Nusa Penida", "Pura Ulun Danu Beratan", "Pura Uluwatu & Sunset"],
                 itinerary: [
-                    { day: "Hari 1", desc: "Penjemputan Bandara Ngurah Rai, Pantai Pandawa, Pura Uluwatu & Tari Kecak, Dinner Seafood Jimbaran." },
-                    { day: "Hari 2", desc: "Full Day Trip Nusa Penida Barat (Kelingking Beach, Broken Beach, Angel's Billabong, Crystal Bay)." },
-                    { day: "Hari 3", desc: "Desa Panglipuran, Kintamani View Gunung Batur, Alas Harum Ubud, & Pura Ulun Danu Beratan." },
-                    { day: "Hari 4", desc: "Belanja Oleh-oleh Krisna / Joger, Pantai Kuta, pengantaran ke Bandara Ngurah Rai." }
+                    { day: "Hari 1", desc: "Penjemputan di Bali, kunjungan Pantai Pandawa, Pura Uluwatu, dan makan malam santai." },
+                    { day: "Hari 2", desc: "Penyeberangan ke Nusa Penida untuk eksplorasi Kelingking Beach, Broken Beach, dan Angel's Billabong." },
+                    { day: "Hari 3", desc: "Perjalanan ke kawasan Bedugul & Ubud, Pura Ulun Danu Beratan, serta wisata kopi dan alam." },
+                    { day: "Hari 4", desc: "Belanja oleh-oleh khas Bali dan pengantaran menuju bandara." }
                 ],
-                includes: ["Hotel Bintang 3/4 Area Kuta/Seminyak", "Tiket Fastboat PP Nusa Penida", "Transportasi Full AC", "Makan Sesuai Program", "Tiket Masuk Objek Wisata"],
-                excludes: ["Tiket Pesawat PP", "Wahana Permainan Air Tanjung Benoa", "Keperluan Pribadi"]
+                includes: ["Tiket Fastboat PP Nusa Penida", "Transportasi Wisata AC & BBM", "Makan Sesuai Jadwal", "Tiket Masuk Wisata", "Tour Leader & Dokumentasi"],
+                excludes: ["Tiket Pesawat PP", "Wahana Tambahan di Pantai", "Keperluan Pribadi"]
             },
             {
                 id: 3,
                 slug: "bromo",
                 title: "Bromo & Malang Adventure",
-                category: "corporate",
-                categoryLabel: "Corporate / Study Tour",
+                category: "open-trip",
+                categoryLabel: "Open Trip \u2022 Alam",
                 duration: "3H2M",
                 durationFull: "3 Hari 2 Malam",
                 rating: "4.8",
@@ -942,45 +993,47 @@
                 price: 1350000,
                 priceFormatted: "Rp 1.350.000",
                 unit: "/pax",
+                promoBadge: "Kode NGELANDHEMAT",
                 image: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80",
-                highlights: ["Penanjakan Sunrise Bromo", "Kawah Bromo & Pasir Berbisik", "Museum Angkut & Jatim Park"],
+                highlights: ["Sunrise Penanjakan Bromo", "Kawah Bromo & Pasir Berbisik", "Wisata Kota Batu & Malang"],
                 itinerary: [
-                    { day: "Hari 1", desc: "Penjemputan Malang/Surabaya, Wisata Petik Apel Batu, Museum Angkut, & Alun-alun Kota Batu." },
-                    { day: "Hari 2", desc: "00.30 Berangkat menuju Bromo, Sunrise Penanjakan 1, Kawah Bromo, Bukit Teletubbies, & Pasir Berbisik." },
-                    { day: "Hari 3", desc: "Jatim Park 2 / Flora Wisata San Terra, Belanja Oleh-oleh Khas Malang, Drop Bandara/Stasiun." }
+                    { day: "Hari 1", desc: "Penjemputan di Malang/Surabaya, menuju kawasan Batu, Museum Angkut, dan wisata malam kota." },
+                    { day: "Hari 2", desc: "Berangkat dini hari menuju Bromo dengan Jeep, menyaksikan sunrise, Kawah Bromo, dan Pasir Berbisik." },
+                    { day: "Hari 3", desc: "Wisata alam & belanja oleh-oleh khas Malang sebelum pengantaran kepulangan." }
                 ],
-                includes: ["Jeep 4x4 Bromo Private", "Hotel 2 Malam di Batu/Malang", "Tiket Masuk TNBTS & Wisata Batu", "Makan 6x & Snack", "Dokumentasi Foto"],
-                excludes: ["Sewa Kuda di Bromo", "Tiket Transportasi Asal Kota", "Pengeluaran Pribadi"]
+                includes: ["Jeep Bromo", "Transportasi Wisata & BBM", "Tiket Masuk Wisata", "Makan Sesuai Jadwal", "Dokumentasi Foto"],
+                excludes: ["Sewa Kuda di Bromo", "Tiket Perjalanan Asal Kota", "Pengeluaran Pribadi"]
             },
             {
                 id: 4,
                 slug: "labuan-bajo",
-                title: "Labuan Bajo Sailing Komodo",
+                title: "Labuan Bajo & Komodo",
                 category: "open-trip",
-                categoryLabel: "Open Trip • Eksklusif",
+                categoryLabel: "Open Trip \u2022 Eksklusif",
                 duration: "3H2M",
-                durationFull: "3 Hari 2 Malam (Live on Board)",
+                durationFull: "3 Hari 2 Malam",
                 rating: "5.0",
                 reviews: 164,
                 price: 3850000,
                 priceFormatted: "Rp 3.850.000",
                 unit: "/pax",
+                promoBadge: "Sailing & Island Hopping",
                 image: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=80",
-                highlights: ["Pulau Padar & Pink Beach", "Pulau Komodo & Manta Point", "Menginap di Kapal Phinisi AC"],
+                highlights: ["Pulau Padar & Pink Beach", "Pulau Komodo & Manta Point", "Pulau Kelor & Sunset Laut"],
                 itinerary: [
-                    { day: "Hari 1", desc: "Penjemputan Bandara Komodo, Sailing ke Pulau Kelor, Snorkeling Pulau Manjarite, & Sunset Pulau Kalong." },
-                    { day: "Hari 2", desc: "Trekking Sunrise Pulau Padar, Pink Beach, Trekking Pulau Komodo, Manta Point, & Taka Makassar." },
-                    { day: "Hari 3", desc: "Snorkeling Pulau Kanawa, kembali ke Pelabuhan Labuan Bajo, Bukit Sylvia, & Drop Bandara." }
+                    { day: "Hari 1", desc: "Penjemputan di Labuan Bajo, sailing menuju Pulau Kelor, snorkeling ringan, dan menikmati sunset." },
+                    { day: "Hari 2", desc: "Trekking pagi di Pulau Padar, bersantai di Pink Beach, kunjungan Pulau Komodo, dan Manta Point." },
+                    { day: "Hari 3", desc: "Eksplorasi pulau sekitar dan kembali ke Labuan Bajo untuk pengantaran ke bandara." }
                 ],
-                includes: ["Kabin Kapal Phinisi AC (3H2M)", "Makan 7x di Atas Kapal + Kopi/Teh", "Alat Snorkeling & Pelampung", "Antar Jemput Bandara", "Dokumentasi Underwater & Drone"],
-                excludes: ["Tiket Pesawat ke Labuan Bajo", "Tiket Masuk Taman Nasional Komodo", "Tipping Crew Kapal"]
+                includes: ["Kapal Wisata Sesuai Program", "Makan Selama Trip", "Alat Snorkeling", "Antar Jemput Bandara", "Dokumentasi Perjalanan"],
+                excludes: ["Tiket Pesawat ke Labuan Bajo", "Tiket Kawasan Konservasi", "Tipping Kru"]
             },
             {
-                id: 6,
+                id: 5,
                 slug: "ubud",
-                title: "Honeymoon Romantis Ubud",
+                title: "Honeymoon Ubud Bali",
                 category: "honeymoon",
-                categoryLabel: "Honeymoon • Romantis",
+                categoryLabel: "Honeymoon \u2022 Romantis",
                 duration: "3H2M",
                 durationFull: "3 Hari 2 Malam",
                 rating: "5.0",
@@ -988,23 +1041,23 @@
                 price: 5200000,
                 priceFormatted: "Rp 5.200.000",
                 unit: "/pasangan",
+                promoBadge: "Romantic Trip",
                 image: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=900&q=80",
-                highlights: ["Private Pool Villa Ubud", "Romantic Dinner Pantai Jimbaran", "Bali Swing & Spa Pasangan"],
+                highlights: ["Eksplorasi Alam & Budaya Ubud", "Romantic Candle Light Dinner", "Sawah Terasering & Spa Pasangan"],
                 itinerary: [
-                    { day: "Hari 1", desc: "Penjemputan VIP Bandara dengan Kalungan Bunga, Check-in Private Pool Villa Ubud, Honeymoon Cake & Flower Bed." },
-                    { day: "Hari 2", desc: "Floating Breakfast di Villa, Tegallalang Rice Terrace & Bali Swing, Balinese Spa 2 Jam, & Sunset Tanah Lot." },
-                    { day: "Hari 3", desc: "Pantai Melasti, Romantic Candle Light Dinner di Jimbaran Beach, & Pengantaran ke Bandara." }
+                    { day: "Hari 1", desc: "Penjemputan pasangan, kunjungan kawasan Ubud, dan makan malam pembuka berdua." },
+                    { day: "Hari 2", desc: "Kunjungan sawah terasering Tegallalang, sesi spa pasangan, dan romantic candle light dinner." },
+                    { day: "Hari 3", desc: "Wisata santai di sekitar Ubud/Bali Selatan dan pengantaran menuju bandara." }
                 ],
-                includes: ["2 Malam Private Pool Villa Ubud", "1x Floating Breakfast & 1x Romantic Dinner", "1x Paket Spa Pasangan 120 Menit", "Mobil Private + Driver Ramah", "Dekorasi Kamar Honeymoon"],
-                excludes: ["Tiket Pesawat PP", "Makan Siang", "Pengeluaran Pribadi"]
+                includes: ["Mobil Private + Driver & BBM", "1x Romantic Candle Light Dinner", "1x Spa Pasangan", "Tiket Masuk Objek Wisata", "Dokumentasi Foto Pasangan"],
+                excludes: ["Tiket Pesawat PP", "Makan di Luar Program", "Pengeluaran Pribadi"]
             }
         ];
 
-        // State Filter
         let currentCategory = "all";
         let currentDestSlug = "all";
 
-        // Render Cards Function
+        // Merender kartu paket wisata berdasarkan filter aktif
         function renderPackages() {
             const grid = document.getElementById("packages-grid");
             const emptyState = document.getElementById("empty-packages");
@@ -1028,42 +1081,40 @@
             filtered.forEach(pkg => {
                 const highlightsHtml = pkg.highlights.map(item => `
                     <li class="flex items-center gap-2 text-xs text-gray-600">
-                        <i class="fa-solid fa-check text-brand-orange text-[10px]"></i>
+                        <i class="fa-solid fa-check text-[#FF8C00] text-[10px]"></i>
                         <span>${item}</span>
                     </li>
                 `).join("");
 
                 const card = `
-                    <div class="bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-orange/30 transition-all duration-300 flex flex-col justify-between group">
+                    <div class="bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-[#FF8C00]/30 transition-all duration-300 flex flex-col justify-between group">
                         <div>
-                            <!-- Image Container -->
-                            <div class="relative h-56 overflow-hidden bg-gradient-to-br from-brand-orangeLight to-brand-orangeSoft">
-                                <img src="${pkg.image}" alt="${pkg.title}" 
+                            <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#FFF7ED] to-[#FFEDD5]">
+                                <img src="${pkg.image}" alt="${pkg.title}"
                                      onerror="this.style.display='none'"
-                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15"></div>
-                                
-                                <!-- Category Badge -->
-                                <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-md text-brand-black text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
-                                    ${pkg.categoryLabel}
-                                </span>
 
-                                <!-- Duration Badge -->
-                                <span class="absolute top-4 right-4 bg-brand-orange text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">
+                                <div class="absolute top-4 left-4 flex flex-col gap-1.5 items-start">
+                                    <span class="bg-white/95 backdrop-blur-md text-[#111827] text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
+                                        ${pkg.categoryLabel}
+                                    </span>
+                                    ${pkg.promoBadge ? `<span class="bg-[#111827]/90 text-[#FF8C00] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">${pkg.promoBadge}</span>` : ''}
+                                </div>
+
+                                <span class="absolute top-4 right-4 bg-[#FF8C00] text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">
                                     <i class="fa-regular fa-clock mr-1"></i>${pkg.duration}
                                 </span>
 
-                                <!-- Rating Bottom Left -->
                                 <div class="absolute bottom-3 left-4 flex items-center gap-1.5 text-white text-xs font-bold drop-shadow">
-                                    <i class="fa-solid fa-star text-brand-orange"></i>
+                                    <i class="fa-solid fa-star text-[#FF8C00]"></i>
                                     <span>${pkg.rating}</span>
                                     <span class="text-gray-200 font-normal">(${pkg.reviews} ulasan)</span>
                                 </div>
                             </div>
 
-                            <!-- Card Content -->
                             <div class="p-6">
-                                <h3 class="text-lg font-extrabold text-brand-black group-hover:text-brand-orange transition-colors line-clamp-1">
+                                <h3 class="text-lg font-extrabold text-[#111827] group-hover:text-[#FF8C00] transition-colors line-clamp-1">
                                     ${pkg.title}
                                 </h3>
 
@@ -1071,24 +1122,22 @@
                                     ${highlightsHtml}
                                 </ul>
 
-                                <!-- Price -->
                                 <div class="mt-4 flex items-baseline justify-between">
                                     <div>
                                         <span class="text-[11px] text-gray-500 block">Mulai dari</span>
-                                        <span class="text-xl font-extrabold text-brand-orange">${pkg.priceFormatted}</span>
+                                        <span class="text-xl font-extrabold text-[#FF8C00]">${pkg.priceFormatted}</span>
                                         <span class="text-xs text-gray-500 font-semibold">${pkg.unit}</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Action Buttons -->
                         <div class="px-6 pb-6 grid grid-cols-2 gap-2.5">
-                            <button onclick="openItineraryModal(${pkg.id})" class="py-2.5 px-3 rounded-xl bg-slate-50 border border-gray-200 hover:border-brand-orange hover:text-brand-orange text-brand-black font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                            <button type="button" onclick="openItineraryModal(${pkg.id})" class="py-2.5 px-3 rounded-xl bg-[#F8FAFC] border border-gray-200 hover:border-[#FF8C00] hover:text-[#FF8C00] text-[#111827] font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
                                 <i class="fa-regular fa-file-lines"></i>
                                 <span>Detail Itinerary</span>
                             </button>
-                            <button onclick="openBookingModal('${pkg.title} (${pkg.duration}) - ${pkg.priceFormatted}${pkg.unit}')" class="py-2.5 px-3 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white font-bold text-xs shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                            <button type="button" onclick="openBookingModal('${pkg.title} (${pkg.duration}) - ${pkg.priceFormatted}${pkg.unit}')" class="py-2.5 px-3 rounded-xl bg-[#FF8C00] hover:bg-[#E07000] text-white font-bold text-xs shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
                                 <i class="fa-brands fa-whatsapp text-sm"></i>
                                 <span>Pesan Paket</span>
                             </button>
@@ -1099,15 +1148,15 @@
             });
         }
 
-        // Filter Buttons Event Listeners
+        // Listener tombol filter kategori
         document.querySelectorAll(".filter-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll(".filter-btn").forEach(b => {
-                    b.classList.remove("bg-brand-orange", "text-white", "shadow-sm");
+                    b.classList.remove("bg-[#FF8C00]", "text-white", "shadow-sm");
                     b.classList.add("bg-white", "text-gray-700", "border", "border-gray-200");
                 });
                 btn.classList.remove("bg-white", "text-gray-700", "border", "border-gray-200");
-                btn.classList.add("bg-brand-orange", "text-white", "shadow-sm");
+                btn.classList.add("bg-[#FF8C00]", "text-white", "shadow-sm");
 
                 currentCategory = btn.getAttribute("data-filter");
                 currentDestSlug = "all";
@@ -1116,7 +1165,7 @@
             });
         });
 
-        // Hero Search Form Handler
+        // Listener form pencarian pada Hero
         document.getElementById("hero-search-form").addEventListener("submit", function(e) {
             e.preventDefault();
             const dest = document.getElementById("search-destinasi").value;
@@ -1127,21 +1176,19 @@
             currentDestSlug = dest;
             currentCategory = cat;
 
-            // Update pill button UI
             document.querySelectorAll(".filter-btn").forEach(b => {
-                b.classList.remove("bg-brand-orange", "text-white", "shadow-sm");
+                b.classList.remove("bg-[#FF8C00]", "text-white", "shadow-sm");
                 b.classList.add("bg-white", "text-gray-700", "border", "border-gray-200");
                 if (b.getAttribute("data-filter") === cat) {
                     b.classList.remove("bg-white", "text-gray-700", "border", "border-gray-200");
-                    b.classList.add("bg-brand-orange", "text-white", "shadow-sm");
+                    b.classList.add("bg-[#FF8C00]", "text-white", "shadow-sm");
                 }
             });
 
-            // Show search banner
             const banner = document.getElementById("search-status-banner");
             const statusText = document.getElementById("search-status-text");
             banner.classList.remove("hidden");
-            statusText.textContent = `Filter aktif: Destinasi (${dest.toUpperCase()}) • Kategori (${cat.toUpperCase()})${tgl ? ' • Tgl: ' + tgl : ''} • ${pax} Peserta`;
+            statusText.textContent = `Filter aktif: Destinasi (${dest.toUpperCase()}) \u2022 Kategori (${cat.toUpperCase()})${tgl ? ' \u2022 Tgl: ' + tgl : ''} \u2022 ${pax} Peserta`;
 
             renderPackages();
             document.getElementById("paket-wisata").scrollIntoView({ behavior: "smooth" });
@@ -1153,19 +1200,19 @@
             document.getElementById("search-destinasi").value = "all";
             document.getElementById("search-kategori").value = "all";
             document.getElementById("search-status-banner").classList.add("hidden");
-            
+
             document.querySelectorAll(".filter-btn").forEach(b => {
-                b.classList.remove("bg-brand-orange", "text-white", "shadow-sm");
+                b.classList.remove("bg-[#FF8C00]", "text-white", "shadow-sm");
                 b.classList.add("bg-white", "text-gray-700", "border", "border-gray-200");
                 if (b.getAttribute("data-filter") === "all") {
                     b.classList.remove("bg-white", "text-gray-700", "border", "border-gray-200");
-                    b.classList.add("bg-brand-orange", "text-white", "shadow-sm");
+                    b.classList.add("bg-[#FF8C00]", "text-white", "shadow-sm");
                 }
             });
             renderPackages();
         }
 
-        // ==================== MODAL ITINERARY LOGIC ====================
+        // Modal detail itinerary
         function openItineraryModal(id) {
             const pkg = tourPackages.find(p => p.id === id);
             if (!pkg) return;
@@ -1175,16 +1222,15 @@
             document.getElementById("modal-itin-price").textContent = `${pkg.priceFormatted} ${pkg.unit}`;
             document.getElementById("modal-itin-duration").textContent = pkg.durationFull;
 
-            const scheduleContainer = document.getElementById("modal-itin-schedule");
-            scheduleContainer.innerHTML = pkg.itinerary.map(item => `
+            document.getElementById("modal-itin-schedule").innerHTML = pkg.itinerary.map(item => `
                 <div class="relative">
-                    <span class="text-xs font-extrabold text-brand-orange uppercase">${item.day}</span>
+                    <span class="text-xs font-extrabold text-[#FF8C00] uppercase">${item.day}</span>
                     <p class="text-xs sm:text-sm text-gray-700 mt-0.5 leading-relaxed">${item.desc}</p>
                 </div>
             `).join("");
 
-            document.getElementById("modal-itin-include").innerHTML = pkg.includes.map(inc => `<li>• ${inc}</li>`).join("");
-            document.getElementById("modal-itin-exclude").innerHTML = pkg.excludes.map(exc => `<li>• ${exc}</li>`).join("");
+            document.getElementById("modal-itin-include").innerHTML = pkg.includes.map(inc => `<li>&bull; ${inc}</li>`).join("");
+            document.getElementById("modal-itin-exclude").innerHTML = pkg.excludes.map(exc => `<li>&bull; ${exc}</li>`).join("");
 
             const bookBtn = document.getElementById("modal-itin-book-btn");
             bookBtn.onclick = () => {
@@ -1199,91 +1245,141 @@
             document.getElementById("itinerary-modal").classList.add("hidden");
         }
 
-        // ==================== KALKULATOR CUSTOM TRIP LOGIC ====================
+        // Kalkulator estimasi custom trip
         let selectedTransportCost = 150000;
         let selectedTransportName = "MPV (Avanza/Innova)";
 
         document.querySelectorAll(".transport-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll(".transport-btn").forEach(b => {
-                    b.classList.remove("bg-brand-orange", "text-white", "border-brand-orange");
+                    b.classList.remove("bg-[#FF8C00]", "text-white", "border-[#FF8C00]");
                     b.classList.add("bg-white", "text-gray-700", "border-gray-200");
                 });
                 btn.classList.remove("bg-white", "text-gray-700", "border-gray-200");
-                btn.classList.add("bg-brand-orange", "text-white", "border-brand-orange");
+                btn.classList.add("bg-[#FF8C00]", "text-white", "border-[#FF8C00]");
 
-                selectedTransportCost = parseInt(btn.getAttribute("data-cost"));
+                selectedTransportCost = parseInt(btn.getAttribute("data-cost"), 10);
                 selectedTransportName = btn.getAttribute("data-name");
                 calculateCustomTrip();
             });
         });
 
         function formatRupiah(angka) {
-            return "Rp " + angka.toLocaleString("id-ID");
+            return "Rp " + Math.round(angka).toLocaleString("id-ID");
         }
 
         function calculateCustomTrip() {
-            const destSelect = document.getElementById("calc-destinasi");
-            const durasiSelect = document.getElementById("calc-durasi");
-            const pesertaInput = document.getElementById("calc-peserta");
-            const hotelSelect = document.getElementById("calc-hotel");
+            try {
+                const destSelect = document.getElementById("calc-destinasi");
+                const durasiSelect = document.getElementById("calc-durasi");
+                const pesertaInput = document.getElementById("calc-peserta");
 
-            const baseDestCost = parseInt(destSelect.value);
-            const destName = destSelect.options[destSelect.selectedIndex].getAttribute("data-name");
+                const baseDestCost = parseInt(destSelect.value, 10) || 450000;
+                const destName = destSelect.options[destSelect.selectedIndex].getAttribute("data-name");
 
-            const days = parseInt(durasiSelect.value);
-            const durasiName = durasiSelect.options[durasiSelect.selectedIndex].getAttribute("data-name");
+                const days = parseInt(durasiSelect.value, 10) || 1;
+                const durasiName = durasiSelect.options[durasiSelect.selectedIndex].getAttribute("data-name");
 
-            const pax = parseInt(pesertaInput.value);
-            document.getElementById("calc-peserta-label").textContent = `${pax} Orang`;
+                const pax = parseInt(pesertaInput.value, 10) || 2;
+                document.getElementById("calc-peserta-label").textContent = `${pax} Orang`;
 
-            const hotelCostPerNight = parseInt(hotelSelect.value);
-            const hotelName = hotelSelect.options[hotelSelect.selectedIndex].getAttribute("data-name");
-            const nights = Math.max(0, days - 1);
+                // Perhitungan dasar biaya per orang (destinasi & transportasi tanpa hotel)
+                let perPax = (baseDestCost * (days * 0.65)) + (selectedTransportCost * days);
 
-            // Kalkulasi biaya per orang
-            let perPax = (baseDestCost * (days * 0.65)) + (hotelCostPerNight * nights) + (selectedTransportCost * days);
+                const promoInput = document.getElementById("calc-promo").value.trim().toUpperCase();
+                const promoFeedback = document.getElementById("promo-feedback");
+                const discountBadge = document.getElementById("group-discount-badge");
 
-            // Diskon Rombongan >= 15 orang
-            const discountBadge = document.getElementById("group-discount-badge");
-            if (pax >= 15) {
-                perPax = perPax * 0.9;
-                discountBadge.classList.remove("hidden");
-            } else {
-                discountBadge.classList.add("hidden");
+                if (promoInput === "NGELANDHEMAT" && pax >= 10) {
+                    perPax = perPax * 0.85;
+                    discountBadge.textContent = "Hemat 15% (NGELANDHEMAT)!";
+                    discountBadge.classList.remove("hidden");
+                    promoFeedback.textContent = "Kode NGELANDHEMAT aktif: Diskon 15% diterapkan untuk peserta \u2265 10 orang.";
+                    promoFeedback.classList.remove("hidden", "text-amber-600");
+                    promoFeedback.classList.add("text-green-700");
+                } else if (promoInput === "NGELANDHEMAT" && pax < 10) {
+                    perPax = perPax * 0.90;
+                    discountBadge.textContent = "Hemat 10% (Promo)!";
+                    discountBadge.classList.remove("hidden");
+                    promoFeedback.textContent = "Kode NGELANDHEMAT aktif: Hemat 10% (tambah peserta ke \u2265 10 orang untuk diskon 15%).";
+                    promoFeedback.classList.remove("hidden", "text-green-700");
+                    promoFeedback.classList.add("text-amber-600");
+                } else if (pax >= 15) {
+                    perPax = perPax * 0.90;
+                    discountBadge.textContent = "Hemat 10% Rombongan!";
+                    discountBadge.classList.remove("hidden");
+                    promoFeedback.classList.add("hidden");
+                } else {
+                    discountBadge.classList.add("hidden");
+                    promoFeedback.classList.add("hidden");
+                }
+
+                // Pembulatan ke ribuan terdekat
+                const roundedPerPax = Math.round(perPax / 1000) * 1000;
+                const totalEstimate = roundedPerPax * pax;
+
+                document.getElementById("summary-dest").textContent = destName;
+                document.getElementById("summary-durasi-pax").textContent = `${durasiName} \u2022 ${pax} Orang`;
+                document.getElementById("summary-transport").textContent = selectedTransportName;
+
+                document.getElementById("calc-per-pax").textContent = formatRupiah(roundedPerPax);
+                document.getElementById("calc-total").textContent = formatRupiah(totalEstimate);
+            } catch (err) {
+                console.error("Gagal menghitung estimasi custom trip:", err);
             }
-
-            // Pembulatan ke ribuan terdekat
-            perPax = Math.round(perPax / 1000) * 1000;
-            const totalCost = perPax * pax;
-
-            // Update UI Summary
-            document.getElementById("summary-dest").textContent = destName;
-            document.getElementById("summary-durasi-pax").textContent = `${durasiName} • ${pax} Org`;
-            document.getElementById("summary-hotel").textContent = hotelName;
-            document.getElementById("summary-transport").textContent = selectedTransportName;
-
-            document.getElementById("calc-per-pax").textContent = formatRupiah(perPax);
-            document.getElementById("calc-total").textContent = formatRupiah(totalCost);
         }
 
-        ["calc-destinasi", "calc-durasi", "calc-peserta", "calc-hotel"].forEach(id => {
-            document.getElementById(id).addEventListener("input", calculateCustomTrip);
+        ["calc-destinasi", "calc-durasi", "calc-peserta", "calc-promo"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener("input", calculateCustomTrip);
+                el.addEventListener("change", calculateCustomTrip);
+            }
         });
+
+        function showToast(message) {
+            const toast = document.getElementById("promo-toast");
+            const toastText = document.getElementById("promo-toast-text");
+            toastText.textContent = message;
+            toast.classList.remove("hidden");
+            clearTimeout(window.promoToastTimeout);
+            window.promoToastTimeout = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3000);
+        }
+
+        function copyPromoCode(code) {
+            try {
+                const tempInput = document.createElement("input");
+                tempInput.value = code;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+            } catch (e) {
+                // Abaikan jika penyalinan dibatasi browser
+            }
+
+            const calcPromoInput = document.getElementById("calc-promo");
+            if (calcPromoInput) {
+                calcPromoInput.value = code;
+                calculateCustomTrip();
+            }
+            showToast(`Kode promo ${code} diterapkan ke kalkulator!`);
+        }
 
         function sendCustomTripToBooking() {
             const dest = document.getElementById("summary-dest").textContent;
             const durasiPax = document.getElementById("summary-durasi-pax").textContent;
-            const hotel = document.getElementById("summary-hotel").textContent;
             const transport = document.getElementById("summary-transport").textContent;
             const estTotal = document.getElementById("calc-total").textContent;
             const pax = document.getElementById("calc-peserta").value;
 
-            const summaryTitle = `Custom Trip: ${dest} (${durasiPax}) - ${hotel}, ${transport} [Est: ${estTotal}]`;
+            const summaryTitle = `Custom Trip: ${dest} (${durasiPax}) - ${transport} [Est: ${estTotal}]`;
             openBookingModal(summaryTitle, pax);
         }
 
-        // ==================== BOOKING MODAL & WHATSAPP ====================
+        // Modal pemesanan & integrasi WhatsApp
         function openBookingModal(packageName, defaultPax = 2) {
             document.getElementById("book-package").value = packageName;
             document.getElementById("book-pax").value = defaultPax;
@@ -1306,15 +1402,15 @@
 
             document.getElementById("booking-success-msg").classList.remove("hidden");
 
-            const message = `Halo Admin *Ngeland Tour & Travel*! 👋%0A%0ASaya ingin melakukan pemesanan/konsultasi perjalanan:%0A• *Paket/Layanan:* ${encodeURIComponent(pkg)}%0A• *Nama:* ${encodeURIComponent(name)}%0A• *No. WA:* ${encodeURIComponent(wa)}%0A• *Rencana Tanggal:* ${encodeURIComponent(date)}%0A• *Jumlah Peserta:* ${encodeURIComponent(pax)} Orang%0A• *Catatan:* ${encodeURIComponent(notes)}%0A%0AMohon informasi ketersediaan dan penawarannya. Terima kasih!`;
+            const message = `Halo Admin *Ngeland Tour & Travel*!%0A%0ASaya ingin melakukan pemesanan/konsultasi perjalanan:%0A\u2022 *Paket/Layanan:* ${encodeURIComponent(pkg)}%0A\u2022 *Nama:* ${encodeURIComponent(name)}%0A\u2022 *No. WA:* ${encodeURIComponent(wa)}%0A\u2022 *Rencana Tanggal:* ${encodeURIComponent(date)}%0A\u2022 *Jumlah Peserta:* ${encodeURIComponent(pax)} Orang%0A\u2022 *Catatan:* ${encodeURIComponent(notes)}`;
 
             setTimeout(() => {
                 window.open(`https://wa.me/6282142122120?text=${message}`, "_blank");
                 closeBookingModal();
-            }, 900);
+            }, 800);
         });
 
-        // ==================== MOBILE MENU & INITIALIZATION ====================
+        // Menu mobile & inisialisasi halaman
         const mobileMenuBtn = document.getElementById("mobile-menu-btn");
         const mobileMenu = document.getElementById("mobile-menu");
 
@@ -1328,7 +1424,6 @@
             });
         });
 
-        // Close modals on Escape key
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
                 closeItineraryModal();
@@ -1336,7 +1431,6 @@
             }
         });
 
-        // Initialize on load
         window.addEventListener("DOMContentLoaded", () => {
             renderPackages();
             calculateCustomTrip();
